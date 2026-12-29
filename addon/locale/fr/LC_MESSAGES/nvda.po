@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: soundAlign 2026.11.0\n"
+"Project-Id-Version: soundAlign 2027.1.0\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-10-26 09:09+0700\n"
+"POT-Creation-Date: 2026-12-22 12:38+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: French\n"
@@ -16,71 +16,83 @@ msgstr ""
 msgid "&Later"
 msgstr "&Plus tard"
 
+#: soundAlignCore.py:707
+msgid "&Test All Settings"
+msgstr "&Tester tous les paramètres"
+
 #: update.py:171
 msgid "&Update now"
 msgstr "&Mettre à jour maintenant"
 
-#: soundAlignCore.py:1311
+#: soundAlignCore.py:1405
 msgid "...truncated"
 msgstr "...tronqué"
 
-#: soundAlignCore.py:688
+#: soundAlignCore.py:209
+msgid "8-bit game"
+msgstr "Jeu 8 bits"
+
+#: soundAlignCore.py:768
 msgid "A preset named \"{name}\" already exists. Overwrite it?"
 msgstr "Un préréglage nommé « {name} » existe déjà. Voulez-vous l'écraser ?"
 
-#: soundAlignCore.py:535
+#: soundAlignCore.py:611
 msgid "Add reverb to progress tones"
 msgstr "Ajouter de la réverbération aux tonalités de progression"
 
-#: soundAlignCore.py:579
+#: soundAlignCore.py:655
 msgid "Add-on for direction override:"
 msgstr "Module pour la modification de direction :"
 
-#: soundAlignCore.py:591
+#: soundAlignCore.py:667
 msgid "Add/update override"
 msgstr "Ajouter/mettre à jour la modification"
 
-#: soundAlignCore.py:455
+#: soundAlignCore.py:531
 msgid "Addon beep volume (%):"
 msgstr "Volume des bips du module (%) :"
 
-#: soundAlignCore.py:364
+#: soundAlignCore.py:419
 msgid "Addon beeps (High Frequency):"
 msgstr "Bips de l'extension (haute fréquence) :"
 
-#: soundAlignCore.py:362
+#: soundAlignCore.py:417
 msgid "Addon beeps (Low Frequency):"
 msgstr "Bips de l'extension (basse fréquence) :"
 
-#: soundAlignCore.py:363
+#: soundAlignCore.py:418
 msgid "Addon beeps (Medium Frequency):"
 msgstr "Bips du module (moyenne fréquence) :"
 
-#: soundAlignCore.py:620
+#: soundAlignCore.py:696
 msgid "Announce a heartbeat when progress stalls"
 msgstr "Annoncer un signal de vie lorsque la progression est bloquée"
 
-#: soundAlignCore.py:230
+#: soundAlignCore.py:278
 msgid "Balanced (recommended)"
 msgstr "Équilibré (recommandé)"
 
-#: soundAlignCore.py:515
+#: soundAlignCore.py:591
 msgid "Beep announcement interval:"
 msgstr "Intervalle d'annonce du bip :"
 
-#: soundAlignCore.py:302
+#: soundAlignCore.py:212
+msgid "Bubble pop"
+msgstr "Éclatement de bulle"
+
+#: soundAlignCore.py:350
 msgid "Cannot save settings. No write permission for configuration directory."
 msgstr "Impossible d'enregistrer les paramètres. Aucun droit d'écriture pour le répertoire de configuration."
 
-#: soundAlignCore.py:382
-#: soundAlignCore.py:387
-#: soundAlignCore.py:588
-#: soundAlignCore.py:729
-#: soundAlignCore.py:742
+#: soundAlignCore.py:438
+#: soundAlignCore.py:452
+#: soundAlignCore.py:664
+#: soundAlignCore.py:811
+#: soundAlignCore.py:824
 msgid "Center"
 msgstr "Centre"
 
-#: soundAlignCore.py:175
+#: soundAlignCore.py:189
 msgid "Cosine"
 msgstr "Cosinus"
 
@@ -88,15 +100,19 @@ msgstr "Cosinus"
 msgid "Could not download the update. Opening the releases page."
 msgstr "Impossible de télécharger la mise à jour. Ouverture de la page des versions."
 
-#: soundAlignCore.py:185
+#: soundAlignCore.py:214
+msgid "Crystal bell"
+msgstr "Cloche de cristal"
+
+#: soundAlignCore.py:199
 msgid "Cubic Root"
 msgstr "Racine cubique"
 
-#: soundAlignCore.py:595
+#: soundAlignCore.py:671
 msgid "Current direction overrides:"
 msgstr "Modifications de direction actuelles :"
 
-#: soundAlignCore.py:229
+#: soundAlignCore.py:277
 msgid "Custom (keep my current settings)"
 msgstr "Personnalisé (conserver mes paramètres actuels)"
 
@@ -104,297 +120,353 @@ msgstr "Personnalisé (conserver mes paramètres actuels)"
 msgid "Downloading {name} {version}"
 msgstr "Téléchargement de {name} {version}"
 
-#: soundAlignCore.py:610
+#: soundAlignCore.py:686
 msgid "Duck amount (% lower while speaking):"
 msgstr "Taux d'atténuation (% plus bas pendant la parole) :"
 
-#: soundAlignCore.py:606
+#: soundAlignCore.py:682
 msgid "Duck progress tone volume while NVDA is speaking"
 msgstr "Atténuer le volume des tonalités de progression pendant que NVDA parle"
 
-#: soundAlignCore.py:556
+#: soundAlignCore.py:632
 msgid "Exclude these add-ons from SoundAlign (their beeps will not be hooked):"
 msgstr "Exclure ces modules de SoundAlign (leurs bips ne seront pas interceptés) :"
 
-#: soundAlignCore.py:178
+#: soundAlignCore.py:192
 msgid "Exponential"
 msgstr "Exponentiel"
 
-#: soundAlignCore.py:429
+#: soundAlignCore.py:505
 msgid "Fade algorithm:"
 msgstr "Algorithme de fondu :"
 
-#: soundAlignCore.py:313
-#: soundAlignCore.py:899
+#: soundAlignCore.py:361
+#: soundAlignCore.py:985
 msgid "Failed to save settings. Please check permissions or config path."
 msgstr "Échec de l'enregistrement des paramètres. Veuillez vérifier les permissions ou le chemin de configuration."
 
-#: soundAlignCore.py:806
-#: soundAlignCore.py:847
+#: soundAlignCore.py:888
+#: soundAlignCore.py:929
 msgid "Frequency Range Error"
 msgstr "Erreur de plage de fréquence"
 
-#: soundAlignCore.py:176
+#: soundAlignCore.py:190
 msgid "Gaussian"
 msgstr "Gaussien"
 
-#: soundAlignCore.py:183
+#: soundAlignCore.py:208
+msgid "Glass stairs"
+msgstr "Marches de verre"
+
+#: soundAlignCore.py:197
 msgid "Half Sine"
 msgstr "Demi-sinus"
 
-#: soundAlignCore.py:624
+#: soundAlignCore.py:700
 msgid "Heartbeat interval (seconds):"
 msgstr "Intervalle du signal de vie (secondes) :"
 
-#: soundAlignCore.py:382
-#: soundAlignCore.py:387
-#: soundAlignCore.py:588
-#: soundAlignCore.py:729
+#: soundAlignCore.py:225
+msgid "High beep sound style:"
+msgstr "Style de son bip aigu :"
+
+#: soundAlignCore.py:211
+msgid "Laser zip"
+msgstr "Zip laser"
+
+#: soundAlignCore.py:438
+#: soundAlignCore.py:452
+#: soundAlignCore.py:664
+#: soundAlignCore.py:811
 msgid "Left"
 msgstr "Gauche"
 
-#: soundAlignCore.py:387
+#: soundAlignCore.py:452
 msgid "Left to Right"
 msgstr "Gauche vers Droite"
 
-#: soundAlignCore.py:177
+#: soundAlignCore.py:191
 msgid "Linear"
 msgstr "Linéaire"
 
-#: soundAlignCore.py:179
+#: soundAlignCore.py:193
 msgid "Logarithmic"
 msgstr "Logarithmique"
 
-#: soundAlignCore.py:465
+#: soundAlignCore.py:223
+msgid "Low beep sound style:"
+msgstr "Style de son bip grave :"
+
+#: soundAlignCore.py:541
 msgid "Master volume (%):"
 msgstr "Volume général (%) :"
 
-#: soundAlignCore.py:495
+#: soundAlignCore.py:571
 msgid "Maximum frequency:"
 msgstr "Fréquence maximale :"
 
-#: soundAlignCore.py:805
-#: soundAlignCore.py:846
+#: soundAlignCore.py:224
+msgid "Medium beep sound style:"
+msgstr "Style de son bip moyen :"
+
+#: soundAlignCore.py:887
+#: soundAlignCore.py:928
 msgid "Minimum frequency must be less than maximum frequency."
 msgstr "La fréquence minimale doit être inférieure à la fréquence maximale."
 
-#: soundAlignCore.py:485
+#: soundAlignCore.py:561
 msgid "Minimum frequency:"
 msgstr "Fréquence minimale :"
 
-#: soundAlignCore.py:531
+#: soundAlignCore.py:607
 msgid "Mixed mode (speech + beep)"
 msgstr "Mode mixte (parole + bip)"
 
-#: soundAlignCore.py:409
+#: soundAlignCore.py:474
 msgid "New preset name:"
 msgstr "Nom du nouveau préréglage :"
 
-#: soundAlignCore.py:1438
+#: soundAlignCore.py:1536
 msgid "Open SoundAlign settings (single tap), toggle SoundAlign on/off (double tap), or speak a status summary (triple tap)"
 msgstr "Ouvrir les paramètres de SoundAlign (un appui), activer/désactiver SoundAlign (deux appuis), ou énoncer un résumé de l'état (trois appuis)"
 
-#: soundAlignCore.py:1276
+#: soundAlignCore.py:1370
 msgid "Operation may be stuck at {percent}%"
 msgstr "L'opération est peut-être bloquée à {percent} %"
 
-#: soundAlignCore.py:149
+#: soundAlignCore.py:163
 msgid "Original Tone Beep"
 msgstr "Bip de tonalité d'origine"
 
-#: soundAlignCore.py:586
+#: soundAlignCore.py:446
+msgid "Original beep"
+msgstr "Bip d'origine"
+
+#: soundAlignCore.py:662
 msgid "Override direction:"
 msgstr "Forcer la direction :"
 
-#: soundAlignCore.py:689
+#: soundAlignCore.py:769
 msgid "Overwrite Preset"
 msgstr "Écraser le préréglage"
 
-#: soundAlignCore.py:835
+#: soundAlignCore.py:206
+msgid "Pixel hop"
+msgstr "Saut de pixel"
+
+#: soundAlignCore.py:207
+msgid "Pixel sparkle"
+msgstr "Scintillement de pixel"
+
+#: soundAlignCore.py:205
+msgid "Pixel stairs"
+msgstr "Marches de pixel"
+
+#: soundAlignCore.py:917
 msgid "Please select valid minimum and maximum frequencies."
 msgstr "Veuillez sélectionner des fréquences minimales et maximales valides."
 
-#: soundAlignCore.py:672
+#: soundAlignCore.py:752
 msgid "Please type a name for the new preset first."
 msgstr "Veuillez d'abord saisir un nom pour le nouveau préréglage."
 
-#: soundAlignCore.py:713
+#: soundAlignCore.py:210
+msgid "Power up"
+msgstr "Amplification"
+
+#: soundAlignCore.py:795
 msgid "Preset \"{name}\" saved"
 msgstr "Préréglage « {name} » enregistré"
 
-#: soundAlignCore.py:673
+#: soundAlignCore.py:753
 msgid "Preset Name Required"
 msgstr "Nom de préréglage requis"
 
-#: soundAlignCore.py:680
+#: soundAlignCore.py:760
 msgid "Preset Name Reserved"
 msgstr "Nom de préréglage réservé"
 
-#: soundAlignCore.py:389
+#: soundAlignCore.py:454
 msgid "Progress indicator:"
 msgstr "Indicateur de progression :"
 
-#: soundAlignCore.py:401
+#: soundAlignCore.py:466
 msgid "Progress sound preset:"
 msgstr "Préréglage du son de progression :"
 
-#: soundAlignCore.py:1376
+#: soundAlignCore.py:1468
 msgid "Progress test not available. Audio output could not be initialized."
 msgstr "Test de progression indisponible. La sortie audio n'a pas pu être initialisée."
 
-#: soundAlignCore.py:417
+#: soundAlignCore.py:482
 msgid "Progress tone:"
 msgstr "Tonalité de progression :"
 
-#: soundAlignCore.py:440
+#: soundAlignCore.py:516
 msgid "Progress volume (%):"
 msgstr "Volume de progression (%) :"
 
-#: soundAlignCore.py:232
+#: soundAlignCore.py:280
 msgid "Prominent / clear"
 msgstr "Prononcé / clair"
 
-#: soundAlignCore.py:186
+#: soundAlignCore.py:200
 msgid "Quadratic"
 msgstr "Quadratique"
 
-#: soundAlignCore.py:182
+#: soundAlignCore.py:196
 msgid "Quarter Sine"
 msgstr "Quart de sinus"
 
-#: soundAlignCore.py:599
+#: soundAlignCore.py:675
 msgid "Remove selected override"
 msgstr "Supprimer le forçage sélectionné"
 
-#: soundAlignCore.py:382
-#: soundAlignCore.py:387
-#: soundAlignCore.py:588
-#: soundAlignCore.py:729
+#: soundAlignCore.py:438
+#: soundAlignCore.py:452
+#: soundAlignCore.py:664
+#: soundAlignCore.py:811
 msgid "Right"
 msgstr "Droite"
 
-#: soundAlignCore.py:387
+#: soundAlignCore.py:452
 msgid "Right to Left"
 msgstr "Droite vers Gauche"
 
-#: soundAlignCore.py:180
+#: soundAlignCore.py:500
+msgid "Rising volume"
+msgstr "Volume croissant"
+
+#: soundAlignCore.py:215
+msgid "Robot chirp"
+msgstr "Bruit de robot"
+
+#: soundAlignCore.py:194
 msgid "S-Curve"
 msgstr "Courbe en S"
 
-#: soundAlignCore.py:303
-#: soundAlignCore.py:314
-#: soundAlignCore.py:900
+#: soundAlignCore.py:351
+#: soundAlignCore.py:362
+#: soundAlignCore.py:986
 msgid "Save Error"
 msgstr "Erreur d'enregistrement"
 
-#: soundAlignCore.py:412
+#: soundAlignCore.py:477
 msgid "Save current settings as preset"
 msgstr "Enregistrer les paramètres actuels comme préréglage"
 
-#: soundAlignCore.py:147
+#: soundAlignCore.py:161
 msgid "Sawtooth"
 msgstr "Dent de scie"
 
-#: soundAlignCore.py:836
+#: soundAlignCore.py:918
 msgid "Settings Error"
 msgstr "Erreur de paramètres"
 
-#: soundAlignCore.py:145
-#: soundAlignCore.py:181
+#: soundAlignCore.py:159
+#: soundAlignCore.py:195
 msgid "Sine"
 msgstr "Sinus"
 
-#: soundAlignCore.py:368
-#: soundAlignCore.py:906
+#: soundAlignCore.py:204
+msgid "Soft glide"
+msgstr "Glissement doux"
+
+#: soundAlignCore.py:493
+msgid "Sound style:"
+msgstr "Style de son :"
+
+#: soundAlignCore.py:423
+#: soundAlignCore.py:992
 msgid "SoundAlign"
 msgstr "SoundAlign"
 
-#: soundAlignCore.py:1300
+#: soundAlignCore.py:1394
 msgid "SoundAlign is {state}"
 msgstr "SoundAlign est {state}"
 
-#: soundAlignCore.py:1486
+#: soundAlignCore.py:1584
 msgid "SoundAlign off"
 msgstr "SoundAlign désactivé"
 
-#: soundAlignCore.py:1484
+#: soundAlignCore.py:1582
 msgid "SoundAlign on"
 msgstr "SoundAlign activé"
 
-#: soundAlignCore.py:1315
+#: soundAlignCore.py:1409
 msgid "SoundAlign: could not read status"
 msgstr "SoundAlign : impossible de lire l'état"
 
-#: soundAlignCore.py:505
+#: soundAlignCore.py:581
 msgid "Speech announcement interval:"
 msgstr "Intervalle d'annonce vocale :"
 
-#: soundAlignCore.py:148
+#: soundAlignCore.py:162
 msgid "Square"
 msgstr "Carré"
 
-#: soundAlignCore.py:184
+#: soundAlignCore.py:198
 msgid "Square Root"
 msgstr "Racine carrée"
 
-#: soundAlignCore.py:1279
+#: soundAlignCore.py:1373
 msgid "Still working, {percent}%"
 msgstr "Toujours en cours, {percent} %"
 
-#: soundAlignCore.py:231
+#: soundAlignCore.py:279
 msgid "Subtle / quiet"
 msgstr "Discret / silencieux"
 
-#: soundAlignCore.py:631
-msgid "Test All Settings"
-msgstr "Tester tous les paramètres"
-
-#: soundAlignCore.py:818
+#: soundAlignCore.py:900
 msgid "Test already in progress"
 msgstr "Test déjà en cours"
 
-#: soundAlignCore.py:679
+#: soundAlignCore.py:759
 msgid "That name is reserved for a built-in preset. Please choose a different name."
 msgstr "Ce nom est réservé à un préréglage intégré. Veuillez choisir un autre nom."
 
-#: soundAlignCore.py:524
+#: soundAlignCore.py:600
 msgid "Time-based announcement (seconds, 0=disabled):"
 msgstr "Annonce basée sur le temps (secondes, 0=désactivé) :"
 
-#: soundAlignCore.py:146
+#: soundAlignCore.py:160
 # keep-identical
 msgid "Triangle"
 msgstr "Triangle"
 
-#: soundAlignCore.py:1303
+#: soundAlignCore.py:213
+msgid "Wood tap"
+msgstr "Tapement de bois"
+
+#: soundAlignCore.py:1397
 msgid "audio output ready"
 msgstr "sortie audio prête"
 
-#: soundAlignCore.py:1303
+#: soundAlignCore.py:1397
 msgid "audio output unavailable"
 msgstr "sortie audio indisponible"
 
-#: soundAlignCore.py:1300
+#: soundAlignCore.py:1394
 msgid "off"
 msgstr "désactivé"
 
-#: soundAlignCore.py:1300
+#: soundAlignCore.py:1394
 msgid "on"
 msgstr "activé"
 
-#: soundAlignCore.py:722
+#: soundAlignCore.py:804
 msgid "{addonName} checked"
 msgstr "{addonName} coché"
 
-#: soundAlignCore.py:725
+#: soundAlignCore.py:807
 msgid "{addonName} not checked"
 msgstr "{addonName} non coché"
 
-#: soundAlignCore.py:1301
+#: soundAlignCore.py:1395
 msgid "{count} add-ons excluded"
 msgstr "{count} modules complémentaires exclus"
 
-#: soundAlignCore.py:1302
+#: soundAlignCore.py:1396
 msgid "{count} direction overrides"
 msgstr "{count} substitutions de direction"
 
@@ -410,8 +482,8 @@ msgstr ""
 "{name} {new} est disponible (installé : {old}).\n"
 "Mettre à jour maintenant ?"
 
-#: soundAlignCore.py:1159
-#: soundAlignCore.py:1166
-#: soundAlignCore.py:1172
+#: soundAlignCore.py:1234
+#: soundAlignCore.py:1241
+#: soundAlignCore.py:1247
 msgid "{percent}% complete"
 msgstr "{percent}% terminé"

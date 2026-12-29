@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: soundAlign 2026.11.0\n"
+"Project-Id-Version: soundAlign 2027.1.0\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-10-26 09:09+0700\n"
+"POT-Creation-Date: 2026-12-22 12:38+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Thai\n"
@@ -16,71 +16,83 @@ msgstr ""
 msgid "&Later"
 msgstr "ภายหลัง(&L)"
 
+#: soundAlignCore.py:707
+msgid "&Test All Settings"
+msgstr "&ทดสอบการตั้งค่าทั้งหมด"
+
 #: update.py:171
 msgid "&Update now"
 msgstr "อัปเดตทันที(&U)"
 
-#: soundAlignCore.py:1311
+#: soundAlignCore.py:1405
 msgid "...truncated"
 msgstr "...ถูกตัดทอน"
 
-#: soundAlignCore.py:688
+#: soundAlignCore.py:209
+msgid "8-bit game"
+msgstr "เกม 8 บิต"
+
+#: soundAlignCore.py:768
 msgid "A preset named \"{name}\" already exists. Overwrite it?"
 msgstr "มีค่าที่ตั้งไว้ชื่อ \"{name}\" อยู่แล้ว ต้องการเขียนทับหรือไม่"
 
-#: soundAlignCore.py:535
+#: soundAlignCore.py:611
 msgid "Add reverb to progress tones"
 msgstr "เพิ่มเสียงก้องให้กับโทนความคืบหน้า"
 
-#: soundAlignCore.py:579
+#: soundAlignCore.py:655
 msgid "Add-on for direction override:"
 msgstr "ส่วนเสริมสำหรับแทนที่ทิศทาง:"
 
-#: soundAlignCore.py:591
+#: soundAlignCore.py:667
 msgid "Add/update override"
 msgstr "เพิ่ม/อัปเดตการแทนที่"
 
-#: soundAlignCore.py:455
+#: soundAlignCore.py:531
 msgid "Addon beep volume (%):"
 msgstr "ระดับเสียงบี๊บของส่วนเสริม (%):"
 
-#: soundAlignCore.py:364
+#: soundAlignCore.py:419
 msgid "Addon beeps (High Frequency):"
 msgstr "เสียงบี๊บของส่วนเสริม (ความถี่สูง):"
 
-#: soundAlignCore.py:362
+#: soundAlignCore.py:417
 msgid "Addon beeps (Low Frequency):"
 msgstr "เสียงบี๊บของส่วนเสริม (ความถี่ต่ำ):"
 
-#: soundAlignCore.py:363
+#: soundAlignCore.py:418
 msgid "Addon beeps (Medium Frequency):"
 msgstr "เสียงบี๊บของส่วนเสริม (ความถี่กลาง):"
 
-#: soundAlignCore.py:620
+#: soundAlignCore.py:696
 msgid "Announce a heartbeat when progress stalls"
 msgstr "แจ้งเตือนจังหวะชีพจรเมื่อความคืบหน้าหยุดชะงัก"
 
-#: soundAlignCore.py:230
+#: soundAlignCore.py:278
 msgid "Balanced (recommended)"
 msgstr "สมดุล (แนะนำ)"
 
-#: soundAlignCore.py:515
+#: soundAlignCore.py:591
 msgid "Beep announcement interval:"
 msgstr "ช่วงเวลาการประกาศด้วยเสียงบี๊บ:"
 
-#: soundAlignCore.py:302
+#: soundAlignCore.py:212
+msgid "Bubble pop"
+msgstr "บับเบิ้ลป๊อป"
+
+#: soundAlignCore.py:350
 msgid "Cannot save settings. No write permission for configuration directory."
 msgstr "ไม่สามารถบันทึกการตั้งค่าได้ ไม่มีสิทธิ์เขียนในไดเรกทอรีการกำหนดค่า"
 
-#: soundAlignCore.py:382
-#: soundAlignCore.py:387
-#: soundAlignCore.py:588
-#: soundAlignCore.py:729
-#: soundAlignCore.py:742
+#: soundAlignCore.py:438
+#: soundAlignCore.py:452
+#: soundAlignCore.py:664
+#: soundAlignCore.py:811
+#: soundAlignCore.py:824
 msgid "Center"
 msgstr "กึ่งกลาง"
 
-#: soundAlignCore.py:175
+#: soundAlignCore.py:189
 msgid "Cosine"
 msgstr "โคไซน์"
 
@@ -88,15 +100,19 @@ msgstr "โคไซน์"
 msgid "Could not download the update. Opening the releases page."
 msgstr "ไม่สามารถดาวน์โหลดการอัปเดตได้ กำลังเปิดหน้าเผยแพร่"
 
-#: soundAlignCore.py:185
+#: soundAlignCore.py:214
+msgid "Crystal bell"
+msgstr "คริสตัลเบลล์"
+
+#: soundAlignCore.py:199
 msgid "Cubic Root"
 msgstr "รากที่สาม"
 
-#: soundAlignCore.py:595
+#: soundAlignCore.py:671
 msgid "Current direction overrides:"
 msgstr "การแทนที่ทิศทางปัจจุบัน:"
 
-#: soundAlignCore.py:229
+#: soundAlignCore.py:277
 msgid "Custom (keep my current settings)"
 msgstr "กำหนดเอง (เก็บการตั้งค่าปัจจุบันของฉันไว้)"
 
@@ -104,296 +120,352 @@ msgstr "กำหนดเอง (เก็บการตั้งค่าป�
 msgid "Downloading {name} {version}"
 msgstr "กำลังดาวน์โหลด {name} {version}"
 
-#: soundAlignCore.py:610
+#: soundAlignCore.py:686
 msgid "Duck amount (% lower while speaking):"
 msgstr "ระดับการหรี่เสียง (% ที่ต่ำลงขณะพูด):"
 
-#: soundAlignCore.py:606
+#: soundAlignCore.py:682
 msgid "Duck progress tone volume while NVDA is speaking"
 msgstr "หรี่ระดับเสียงโทนความคืบหน้าขณะ NVDA กำลังพูด"
 
-#: soundAlignCore.py:556
+#: soundAlignCore.py:632
 msgid "Exclude these add-ons from SoundAlign (their beeps will not be hooked):"
 msgstr "ยกเว้นส่วนเสริมเหล่านี้จาก SoundAlign (เสียงบี๊บจะไม่ถูกเชื่อมโยง):"
 
-#: soundAlignCore.py:178
+#: soundAlignCore.py:192
 msgid "Exponential"
 msgstr "เลขชี้กำลัง"
 
-#: soundAlignCore.py:429
+#: soundAlignCore.py:505
 msgid "Fade algorithm:"
 msgstr "อัลกอริทึมการค่อยๆจาง:"
 
-#: soundAlignCore.py:313
-#: soundAlignCore.py:899
+#: soundAlignCore.py:361
+#: soundAlignCore.py:985
 msgid "Failed to save settings. Please check permissions or config path."
 msgstr "บันทึกการตั้งค่าไม่สำเร็จ โปรดตรวจสอบสิทธิ์หรือเส้นทางการกำหนดค่า"
 
-#: soundAlignCore.py:806
-#: soundAlignCore.py:847
+#: soundAlignCore.py:888
+#: soundAlignCore.py:929
 msgid "Frequency Range Error"
 msgstr "ข้อผิดพลาดช่วงความถี่"
 
-#: soundAlignCore.py:176
+#: soundAlignCore.py:190
 msgid "Gaussian"
 msgstr "เกาส์เซียน"
 
-#: soundAlignCore.py:183
+#: soundAlignCore.py:208
+msgid "Glass stairs"
+msgstr "บันไดแก้ว"
+
+#: soundAlignCore.py:197
 msgid "Half Sine"
 msgstr "ครึ่งไซน์"
 
-#: soundAlignCore.py:624
+#: soundAlignCore.py:700
 msgid "Heartbeat interval (seconds):"
 msgstr "ช่วงเวลาจังหวะชีพจร (วินาที):"
 
-#: soundAlignCore.py:382
-#: soundAlignCore.py:387
-#: soundAlignCore.py:588
-#: soundAlignCore.py:729
+#: soundAlignCore.py:225
+msgid "High beep sound style:"
+msgstr "รูปแบบเสียงบี๊บสูง:"
+
+#: soundAlignCore.py:211
+msgid "Laser zip"
+msgstr "เลเซอร์ซิป"
+
+#: soundAlignCore.py:438
+#: soundAlignCore.py:452
+#: soundAlignCore.py:664
+#: soundAlignCore.py:811
 msgid "Left"
 msgstr "ซ้าย"
 
-#: soundAlignCore.py:387
+#: soundAlignCore.py:452
 msgid "Left to Right"
 msgstr "ซ้ายไปขวา"
 
-#: soundAlignCore.py:177
+#: soundAlignCore.py:191
 msgid "Linear"
 msgstr "เชิงเส้น"
 
-#: soundAlignCore.py:179
+#: soundAlignCore.py:193
 msgid "Logarithmic"
 msgstr "ลอการิทึม"
 
-#: soundAlignCore.py:465
+#: soundAlignCore.py:223
+msgid "Low beep sound style:"
+msgstr "รูปแบบเสียงบี๊บต่ำ:"
+
+#: soundAlignCore.py:541
 msgid "Master volume (%):"
 msgstr "ระดับเสียงหลัก (%):"
 
-#: soundAlignCore.py:495
+#: soundAlignCore.py:571
 msgid "Maximum frequency:"
 msgstr "ความถี่สูงสุด:"
 
-#: soundAlignCore.py:805
-#: soundAlignCore.py:846
+#: soundAlignCore.py:224
+msgid "Medium beep sound style:"
+msgstr "รูปแบบเสียงบี๊บปานกลาง:"
+
+#: soundAlignCore.py:887
+#: soundAlignCore.py:928
 msgid "Minimum frequency must be less than maximum frequency."
 msgstr "ความถี่ต่ำสุดต้องน้อยกว่าความถี่สูงสุด"
 
-#: soundAlignCore.py:485
+#: soundAlignCore.py:561
 msgid "Minimum frequency:"
 msgstr "ความถี่ต่ำสุด:"
 
-#: soundAlignCore.py:531
+#: soundAlignCore.py:607
 msgid "Mixed mode (speech + beep)"
 msgstr "โหมดผสม (เสียงพูด + เสียงบี๊บ)"
 
-#: soundAlignCore.py:409
+#: soundAlignCore.py:474
 msgid "New preset name:"
 msgstr "ชื่อค่าที่ตั้งไว้ใหม่:"
 
-#: soundAlignCore.py:1438
+#: soundAlignCore.py:1536
 msgid "Open SoundAlign settings (single tap), toggle SoundAlign on/off (double tap), or speak a status summary (triple tap)"
 msgstr "เปิดการตั้งค่า SoundAlign (แตะครั้งเดียว), เปิด/ปิด SoundAlign (แตะสองครั้ง), หรือพูดสรุปสถานะ (แตะสามครั้ง)"
 
-#: soundAlignCore.py:1276
+#: soundAlignCore.py:1370
 msgid "Operation may be stuck at {percent}%"
 msgstr "การทำงานอาจค้างอยู่ที่ {percent}%"
 
-#: soundAlignCore.py:149
+#: soundAlignCore.py:163
 msgid "Original Tone Beep"
 msgstr "เสียงบี๊บโทนเดิม"
 
-#: soundAlignCore.py:586
+#: soundAlignCore.py:446
+msgid "Original beep"
+msgstr "เสียงบี๊บดั้งเดิม"
+
+#: soundAlignCore.py:662
 msgid "Override direction:"
 msgstr "แทนที่ทิศทาง:"
 
-#: soundAlignCore.py:689
+#: soundAlignCore.py:769
 msgid "Overwrite Preset"
 msgstr "เขียนทับค่าที่ตั้งไว้"
 
-#: soundAlignCore.py:835
+#: soundAlignCore.py:206
+msgid "Pixel hop"
+msgstr "พิกเซลฮอป"
+
+#: soundAlignCore.py:207
+msgid "Pixel sparkle"
+msgstr "พิกเซลประกาย"
+
+#: soundAlignCore.py:205
+msgid "Pixel stairs"
+msgstr "บันไดพิกเซล"
+
+#: soundAlignCore.py:917
 msgid "Please select valid minimum and maximum frequencies."
 msgstr "โปรดเลือกความถี่ต่ำสุดและสูงสุดที่ถูกต้อง"
 
-#: soundAlignCore.py:672
+#: soundAlignCore.py:752
 msgid "Please type a name for the new preset first."
 msgstr "โปรดพิมพ์ชื่อสำหรับค่าที่ตั้งไว้ใหม่ก่อน"
 
-#: soundAlignCore.py:713
+#: soundAlignCore.py:210
+msgid "Power up"
+msgstr "เพิ่มพลัง"
+
+#: soundAlignCore.py:795
 msgid "Preset \"{name}\" saved"
 msgstr "บันทึกชุดการตั้งค่า \"{name}\" แล้ว"
 
-#: soundAlignCore.py:673
+#: soundAlignCore.py:753
 msgid "Preset Name Required"
 msgstr "จำเป็นต้องระบุชื่อชุดการตั้งค่า"
 
-#: soundAlignCore.py:680
+#: soundAlignCore.py:760
 msgid "Preset Name Reserved"
 msgstr "ชื่อชุดการตั้งค่านี้ถูกสงวนไว้"
 
-#: soundAlignCore.py:389
+#: soundAlignCore.py:454
 msgid "Progress indicator:"
 msgstr "ตัวบ่งชี้ความคืบหน้า:"
 
-#: soundAlignCore.py:401
+#: soundAlignCore.py:466
 msgid "Progress sound preset:"
 msgstr "ชุดเสียงความคืบหน้าที่กำหนดไว้ล่วงหน้า:"
 
-#: soundAlignCore.py:1376
+#: soundAlignCore.py:1468
 msgid "Progress test not available. Audio output could not be initialized."
 msgstr "ไม่มีการทดสอบความคืบหน้า ไม่สามารถเริ่มต้นการส่งออกเสียงได้"
 
-#: soundAlignCore.py:417
+#: soundAlignCore.py:482
 msgid "Progress tone:"
 msgstr "โทนความคืบหน้า:"
 
-#: soundAlignCore.py:440
+#: soundAlignCore.py:516
 msgid "Progress volume (%):"
 msgstr "ระดับเสียงความคืบหน้า (%):"
 
-#: soundAlignCore.py:232
+#: soundAlignCore.py:280
 msgid "Prominent / clear"
 msgstr "โดดเด่น / ชัดเจน"
 
-#: soundAlignCore.py:186
+#: soundAlignCore.py:200
 msgid "Quadratic"
 msgstr "กำลังสอง"
 
-#: soundAlignCore.py:182
+#: soundAlignCore.py:196
 msgid "Quarter Sine"
 msgstr "หนึ่งในสี่ของไซน์"
 
-#: soundAlignCore.py:599
+#: soundAlignCore.py:675
 msgid "Remove selected override"
 msgstr "ลบการทับซ้อนที่เลือก"
 
-#: soundAlignCore.py:382
-#: soundAlignCore.py:387
-#: soundAlignCore.py:588
-#: soundAlignCore.py:729
+#: soundAlignCore.py:438
+#: soundAlignCore.py:452
+#: soundAlignCore.py:664
+#: soundAlignCore.py:811
 msgid "Right"
 msgstr "ขวา"
 
-#: soundAlignCore.py:387
+#: soundAlignCore.py:452
 msgid "Right to Left"
 msgstr "ขวาไปซ้าย"
 
-#: soundAlignCore.py:180
+#: soundAlignCore.py:500
+msgid "Rising volume"
+msgstr "ระดับเสียงเพิ่มขึ้น"
+
+#: soundAlignCore.py:215
+msgid "Robot chirp"
+msgstr "เสียงหุ่นยนต์"
+
+#: soundAlignCore.py:194
 msgid "S-Curve"
 msgstr "เส้นโค้ง S"
 
-#: soundAlignCore.py:303
-#: soundAlignCore.py:314
-#: soundAlignCore.py:900
+#: soundAlignCore.py:351
+#: soundAlignCore.py:362
+#: soundAlignCore.py:986
 msgid "Save Error"
 msgstr "ข้อผิดพลาดในการบันทึก"
 
-#: soundAlignCore.py:412
+#: soundAlignCore.py:477
 msgid "Save current settings as preset"
 msgstr "บันทึกการตั้งค่าปัจจุบันเป็นชุดการตั้งค่า"
 
-#: soundAlignCore.py:147
+#: soundAlignCore.py:161
 msgid "Sawtooth"
 msgstr "ฟันเลื่อย"
 
-#: soundAlignCore.py:836
+#: soundAlignCore.py:918
 msgid "Settings Error"
 msgstr "ข้อผิดพลาดการตั้งค่า"
 
-#: soundAlignCore.py:145
-#: soundAlignCore.py:181
+#: soundAlignCore.py:159
+#: soundAlignCore.py:195
 msgid "Sine"
 msgstr "ไซน์"
 
-#: soundAlignCore.py:368
-#: soundAlignCore.py:906
+#: soundAlignCore.py:204
+msgid "Soft glide"
+msgstr "สไลด์นุ่มนวล"
+
+#: soundAlignCore.py:493
+msgid "Sound style:"
+msgstr "รูปแบบเสียง:"
+
+#: soundAlignCore.py:423
+#: soundAlignCore.py:992
 msgid "SoundAlign"
 msgstr "SoundAlign"
 
-#: soundAlignCore.py:1300
+#: soundAlignCore.py:1394
 msgid "SoundAlign is {state}"
 msgstr "SoundAlign อยู่ในสถานะ {state}"
 
-#: soundAlignCore.py:1486
+#: soundAlignCore.py:1584
 msgid "SoundAlign off"
 msgstr "ปิด SoundAlign"
 
-#: soundAlignCore.py:1484
+#: soundAlignCore.py:1582
 msgid "SoundAlign on"
 msgstr "เปิด SoundAlign"
 
-#: soundAlignCore.py:1315
+#: soundAlignCore.py:1409
 msgid "SoundAlign: could not read status"
 msgstr "SoundAlign: ไม่สามารถอ่านสถานะได้"
 
-#: soundAlignCore.py:505
+#: soundAlignCore.py:581
 msgid "Speech announcement interval:"
 msgstr "ช่วงเวลาการประกาศด้วยเสียงพูด:"
 
-#: soundAlignCore.py:148
+#: soundAlignCore.py:162
 msgid "Square"
 msgstr "คลื่นสี่เหลี่ยม"
 
-#: soundAlignCore.py:184
+#: soundAlignCore.py:198
 msgid "Square Root"
 msgstr "รากที่สอง"
 
-#: soundAlignCore.py:1279
+#: soundAlignCore.py:1373
 msgid "Still working, {percent}%"
 msgstr "กำลังดำเนินการ, {percent}%"
 
-#: soundAlignCore.py:231
+#: soundAlignCore.py:279
 msgid "Subtle / quiet"
 msgstr "ละเอียดอ่อน / เงียบ"
 
-#: soundAlignCore.py:631
-msgid "Test All Settings"
-msgstr "ทดสอบการตั้งค่าทั้งหมด"
-
-#: soundAlignCore.py:818
+#: soundAlignCore.py:900
 msgid "Test already in progress"
 msgstr "กำลังทดสอบอยู่แล้ว"
 
-#: soundAlignCore.py:679
+#: soundAlignCore.py:759
 msgid "That name is reserved for a built-in preset. Please choose a different name."
 msgstr "ชื่อนี้ถูกสงวนไว้สำหรับชุดการตั้งค่าในตัว โปรดเลือกชื่ออื่น"
 
-#: soundAlignCore.py:524
+#: soundAlignCore.py:600
 msgid "Time-based announcement (seconds, 0=disabled):"
 msgstr "การประกาศตามเวลา (วินาที, 0=ปิดใช้งาน):"
 
-#: soundAlignCore.py:146
+#: soundAlignCore.py:160
 msgid "Triangle"
 msgstr "สามเหลี่ยม"
 
-#: soundAlignCore.py:1303
+#: soundAlignCore.py:213
+msgid "Wood tap"
+msgstr "เคาะไม้"
+
+#: soundAlignCore.py:1397
 msgid "audio output ready"
 msgstr "เสียงออกพร้อมใช้งาน"
 
-#: soundAlignCore.py:1303
+#: soundAlignCore.py:1397
 msgid "audio output unavailable"
 msgstr "เสียงออกไม่พร้อมใช้งาน"
 
-#: soundAlignCore.py:1300
+#: soundAlignCore.py:1394
 msgid "off"
 msgstr "ปิด"
 
-#: soundAlignCore.py:1300
+#: soundAlignCore.py:1394
 msgid "on"
 msgstr "เปิด"
 
-#: soundAlignCore.py:722
+#: soundAlignCore.py:804
 msgid "{addonName} checked"
 msgstr "เลือก {addonName} แล้ว"
 
-#: soundAlignCore.py:725
+#: soundAlignCore.py:807
 msgid "{addonName} not checked"
 msgstr "ไม่ได้เลือก {addonName}"
 
-#: soundAlignCore.py:1301
+#: soundAlignCore.py:1395
 msgid "{count} add-ons excluded"
 msgstr "ยกเว้นส่วนเสริม {count} รายการ"
 
-#: soundAlignCore.py:1302
+#: soundAlignCore.py:1396
 msgid "{count} direction overrides"
 msgstr "การทับซ้อนทิศทาง {count} รายการ"
 
@@ -409,8 +481,8 @@ msgstr ""
 "มี {name} {new} ให้ใช้งาน (ที่ติดตั้งไว้: {old})\n"
 "ต้องการอัปเดตตอนนี้เลยหรือไม่"
 
-#: soundAlignCore.py:1159
-#: soundAlignCore.py:1166
-#: soundAlignCore.py:1172
+#: soundAlignCore.py:1234
+#: soundAlignCore.py:1241
+#: soundAlignCore.py:1247
 msgid "{percent}% complete"
 msgstr "เสร็จสิ้น {percent}%"

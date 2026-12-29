@@ -2,7 +2,7 @@
 
 # soundAlign
 
-Hear where every sound comes from. Place NVDA add-on beeps and progress indicators exactly where you want them in the stereo field.
+Hear where every beep comes from. soundAlign is an NVDA add-on that places progress tones and add-on beeps on the left, center or right, and lets you choose how they sound.
 
 **author:** chai chaimee
 
@@ -10,135 +10,147 @@ Hear where every sound comes from. Place NVDA add-on beeps and progress indicato
 
 ## Introduction
 
-soundAlign gives you full control over the direction and character of the beeps NVDA and its add-ons produce. Instead of every beep sounding the same in the centre, you decide whether each one plays from the left, the centre or the right speaker.
+soundAlign changes the direction and sound of the beeps you hear while using NVDA. Progress bar beeps can sweep from one ear to the other as a task advances, and beeps from add-ons can be placed by their pitch.
 
-It also replaces the standard progress bar beep with a smooth, customizable progress tone that can sweep from left to right (or right to left) as a task moves from 0% to 100%, so you can follow a long operation by ear. Spoken percentage announcements, volume ducking while NVDA speaks, a "still working" heartbeat, per-add-on rules and ready-made sound presets make it easy to tune everything to your own taste.
+The result is that you can tell what is happening by ear: how far a copy has gone, and whether a beep was low, medium or high.
+
+soundAlign works on beep tones only. NVDA’s wave file sounds, such as the error sound, are not changed. Stereo speakers or headphones are needed to hear the direction.
 
 ## Hot Keys
 
 **NVDA+Windows+S**
 
-- Single Tap : Open soundAlign settings
-- Double Tap : Toggle soundAlign on and off
-- Triple Tap : Speak a short status summary
+- Single Tap : Open the soundAlign settings
+- Double Tap : Turn soundAlign on or off
+- Triple Tap : Speak a status summary
+
+You can change this gesture in the NVDA Input Gestures dialog, under the SoundAlign category.
 
 ## Features
 
-### 1. Directional Add-on Beeps
+### Progress Indicator Direction
 
-Beeps made by NVDA add-ons are sorted into three pitch bands. Each band has its own direction setting, which can be Left, Center or Right.
+Choose Left, Center, Right, Left to Right or Right to Left. The default is Left to Right: when you copy a large file, the tone starts in the left ear, moves toward the right ear and rises in pitch as the percentage grows.
 
-- **Low Frequency** : beeps below 500 Hz. Default direction is Left.
-- **Medium Frequency** : beeps from 500 Hz up to just below 1500 Hz. Default direction is Center.
-- **High Frequency** : beeps of 1500 Hz and above. Default direction is Right.
+For the progress tone to be heard, NVDA’s own progress bar output must include beeps.
 
-Example: with the defaults, a low warning beep from one add-on is heard on the left, while a high confirmation beep from another is heard on the right.
+### Add-on Beep Direction and Style
 
-### 2. Progress Indicator
+Add-on beeps are divided into three pitch groups. Each group has its own direction and sound style. Other NVDA beeps that are not progress bar beeps follow the same groups.
 
-NVDA's progress bar beeps are re-rendered as a smooth progress tone. Choose how it is placed with the **Progress indicator** setting:
+- Low, below 500 Hz: Left by default.
+- Medium, from 500 Hz to below 1500 Hz: Center by default.
+- High, 1500 Hz and above: Right by default.
+- Each style list offers Original beep (the default), Soft glide, Pixel stairs, Pixel hop, Pixel sparkle, Glass stairs, 8-bit game, Power up, Laser zip, Bubble pop, Wood tap, Crystal bell and Robot chirp.
+- Beeps made through the Windows beep function by add-ons are handled too.
 
-- **Left**, **Center** or **Right** : the tone stays at one fixed position.
-- **Left to Right** : the tone starts at the left and moves to the right as the percentage rises. This is the default.
-- **Right to Left** : the tone starts at the right and moves to the left as the percentage rises.
+### Progress Sound Design
 
-Example: while a large file is being copied, you hear the tone rise in pitch and travel across your headphones until it reaches the right ear at 100%.
+These settings shape the progress sound. For example, choose the Crystal bell style and check Rising volume to hear a bell that grows louder as a download nears the end.
 
-### 3. Progress Announcements
+- Sound style: the 12 styles listed above, without Original beep. Soft glide is the default.
+- Progress tone: Sine (default), Triangle, Sawtooth, Square or Original Tone Beep.
+- Fade algorithm: how each sound fades in and out. The choices are Cosine (default), Gaussian, Linear, Exponential, Logarithmic, S-Curve, Sine, Quarter Sine, Half Sine, Square Root, Cubic Root and Quadratic.
+- Progress tone and Fade algorithm shape the Soft glide style. The other styles have their own built-in character.
+- Original Tone Beep uses NVDA’s own beep and applies direction, master volume and speech ducking to it. Sound style, fade, progress volume, frequency range, reverb, rising volume and the beep interval do not apply.
+- Rising volume: starts at a quarter of the set strength and reaches full strength at 100 percent.
+- Minimum frequency: 110 to 300 Hz. Maximum frequency: 1200 to 1760 Hz.
+- Add reverb to progress tones: adds a soft echo tail. It is off by default.
 
-Progress can also be reported in speech as "N% complete". You control how often this happens:
+### Short and Long Tasks
 
-- **Speech announcement interval** : 1%, 2%, 5% or 10%. Default is 10%.
-- **Beep announcement interval** : 1%, 2%, 5% or 10%. Default is 5%. Progress tones are only played at this interval, plus always at 0% and 100%, which keeps quick batch jobs from producing a flood of overlapping beeps.
-- **Time-based announcement** : announces the percentage every set number of seconds, from 1 to 60. Set it to 0 to disable it.
-- **Mixed mode (speech + beep)** : combines spoken percentage with the progress beep.
+The progress sound adapts to how long a task takes:
 
-### 4. Progress Tone Customization
+1. A new task begins with quick, light ticks.
+2. After about four seconds, the sounds become slower, softer and more widely spaced, so a long transfer is less tiring to hear.
+3. When a long task reaches 100 percent, a short finishing melody plays.
+4. A task that finishes almost at once plays one full sweep.
 
-Shape the progress tone to your liking:
+### Volume Controls
 
-- **Progress tone** : Sine, Triangle, Sawtooth, Square or Original Tone Beep. Original Tone Beep keeps NVDA's own beep and simply pans it.
-- **Fade algorithm** : Cosine, Gaussian, Linear, Exponential, Logarithmic, S-Curve, Sine, Quarter Sine, Half Sine, Square Root, Cubic Root or Quadratic.
-- **Progress volume (%)** : volume of the progress tone, 0 to 100.
-- **Addon beep volume (%)** : volume of add-on beeps, 0 to 100. It is independent from the progress volume.
-- **Master volume (%)** : a slider, 0 to 100, applied to the progress tone.
-- **Minimum frequency** : from 110 Hz to 300 Hz in steps of 10 Hz.
-- **Maximum frequency** : from 1200 Hz to 1760 Hz in steps of 10 Hz.
-- **Add reverb to progress tones** : adds a soft reverb tail. It is off by default because it uses more processing power.
+In the two percentage boxes, the arrow keys move in steps of 5, and you can also type an exact value.
 
-The minimum frequency must always be lower than the maximum frequency, otherwise soundAlign warns you and will not save the settings. The up and down arrows on the percentage fields change the value in steps of 5.
+- Progress volume: loudness of the progress sound, 50 by default.
+- Addon beep volume: loudness of add-on beeps, 100 by default. It is independent of the progress volume.
+- Master volume: a slider that further scales the progress sound, 100 by default.
 
-### 5. Sound Presets
+### Spoken Progress
 
-Presets fill in the tone, fade, volume, master volume, frequency range and reverb settings in one move, so you do not have to understand every option. The built-in choices are:
+soundAlign can speak messages such as “40% complete” while the progress beeps play.
 
-- **Custom (keep my current settings)** : leaves everything as it is. This is selected whenever the panel opens.
-- **Balanced (recommended)** : a plain sine sweep.
-- **Subtle / quiet** : a softer, narrower sweep.
-- **Prominent / clear** : a louder, wider sweep with reverb.
+- Speech announcement interval: every 1, 2, 5 or 10 percent. The default is 10.
+- Beep announcement interval: how much progress is needed before the next progress sound, 1, 2, 5 or 10 percent. The default is 5.
+- Time-based announcement: set 1 to 60 seconds to also hear the percentage at that pace, or 0 to turn it off.
+- Mixed mode (speech + beep): a check box for combining speech and beeps.
 
-You can also keep your own presets. To save one:
+### Speech Ducking
 
-1. Adjust the progress tone settings until they sound right.
-2. Type a name in **New preset name**.
-3. Activate **Save current settings as preset**.
-4. If the name already exists, confirm that you want to overwrite it. Names used by the built-in presets cannot be reused.
-5. soundAlign announces that the preset was saved, and it appears in the **Progress sound preset** list from then on.
+The progress sound becomes quieter while NVDA is speaking and returns to normal when speech ends, so it does not compete with Say All. It is on by default, and Duck amount sets how much quieter it gets (50 percent by default).
 
-### 6. Exclude Add-ons
+### Stalled Progress Heartbeat
 
-Some add-ons are better left alone. The **Exclude these add-ons from SoundAlign** list shows every installed add-on with a check box. Beeps from a checked add-on bypass soundAlign completely and play exactly as that add-on intended. Each time you toggle an entry, NVDA announces it as checked or not checked.
+This option tells you when a task stops moving. It is off by default.
 
-### 7. Direction Override per Add-on
+1. Check “Announce a heartbeat when progress stalls”.
+2. Set the heartbeat interval from 3 to 60 seconds. The default is 8.
+3. If the percentage stops changing for that long, you hear for example “Still working, 45%”.
+4. If it has not moved for about 20 seconds, you hear “Operation may be stuck at 45%”.
 
-Instead of letting pitch decide the direction, you can pin all beeps of a specific add-on to one side. To set this up:
+### Presets
 
-1. Open the soundAlign settings with NVDA+Windows+S.
-2. In **Add-on for direction override**, choose the add-on.
-3. In **Override direction**, choose Left, Center or Right.
-4. Activate **Add/update override**. The entry appears in **Current direction overrides**.
-5. To remove a rule, select it in the list and activate **Remove selected override**.
-6. Press OK to save your changes.
+A preset fills in the progress sound settings in one step. The built-in choices are Balanced (recommended), Subtle / quiet and Prominent / clear. “Custom (keep my current settings)” changes nothing. To save your own preset:
 
-Example: set a chat add-on to Right and every beep it makes is heard from the right, whatever its pitch.
+1. Adjust the progress sound settings as you like.
+2. Type a name in “New preset name”.
+3. Press “Save current settings as preset”. The preset is saved at once; if the name already exists, you are asked before it is replaced.
+4. Later, pick it from “Progress sound preset”, then press OK or Apply.
 
-### 8. Auto-Duck While NVDA Speaks
+### Exclude Add-ons
 
-When enabled, the progress tone is lowered while NVDA is speaking and restored as soon as speech finishes, so the tone never competes with Say All or dictation. Use **Duck progress tone volume while NVDA is speaking** to turn it on or off, and **Duck amount** to choose how many percent lower the tone becomes. It is on by default at 50%.
+If an add-on’s beeps should play exactly as its author intended:
 
-### 9. Heartbeat for Stalled Progress
+1. Open the soundAlign settings.
+2. Find the list of add-ons to exclude.
+3. Press Space on an add-on to check it. NVDA announces whether it is checked or not checked.
+4. Press OK or Apply.
 
-For long operations, the heartbeat tells you the task is still alive. Enable **Announce a heartbeat when progress stalls** and set **Heartbeat interval** from 3 to 60 seconds. It is off by default.
+### Direction Override per Add-on
 
-1. While progress sits at the same percentage, soundAlign says "Still working" followed by the current percentage once the interval has passed.
-2. If the percentage still does not move for a longer period, it says "Operation may be stuck" followed by the current percentage.
-3. As soon as the percentage changes, the heartbeat is ready to announce again for the next stall.
+You can keep one add-on’s beeps on a fixed side, whatever their pitch. For example, send all beeps from one download add-on to the right ear.
 
-### 10. Test All Settings
+1. In “Add-on for direction override”, choose the add-on.
+2. In “Override direction”, choose Left, Center or Right.
+3. Press “Add/update override”.
+4. Press OK or Apply.
+5. To remove it, select it in “Current direction overrides”, press “Remove selected override”, then press OK or Apply.
 
-Activate **Test All Settings** to hear your configuration before saving it. The test always uses the values currently shown in the panel, even if they are not saved yet.
+### Test All Settings
 
-1. A low, a medium and a high frequency add-on beep play in turn, each from its configured direction.
-2. A full progress sweep from 0% to 100% then plays with your chosen progress direction, tone, fade, volumes and frequency range.
-3. When it ends, your real saved settings are restored.
+The Test All Settings button lets you listen before saving. It uses what is currently in the dialog.
 
-If a test is already running, NVDA reports "Test already in progress".
+1. A low, a medium and a high beep play in their chosen directions and styles.
+2. A progress demonstration then runs from 0 to 100 percent.
 
-### 11. Toggle On and Off
+### Turning On and Off, and Status
 
-A double tap on NVDA+Windows+S switches soundAlign between on and off and announces "SoundAlign on" or "SoundAlign off". While it is off, every beep plays exactly as NVDA normally produces it. The choice is saved.
+Double tap NVDA+Windows+S to hear “SoundAlign on” or “SoundAlign off”. When it is off, beeps play as NVDA and your add-ons produce them. Your choice is remembered.
 
-### 12. Status Summary
+Pressing OK or Apply in the soundAlign settings turns soundAlign on.
 
-A triple tap on NVDA+Windows+S speaks one short sentence that tells you whether soundAlign is on or off, how many add-ons are excluded, how many direction overrides exist, and whether audio output is ready.
+Triple tap to hear whether it is on, how many add-ons are excluded, how many direction overrides exist, and whether audio output is ready.
 
-### 13. Settings Panel
+### Automatic Update Check
 
-All options live in a **SoundAlign** category of NVDA's Settings dialog. A single tap on NVDA+Windows+S opens the Settings dialog directly on this category. Your settings are stored in the NVDA configuration folder under ChaiChaimee\\soundAlign, and settings from earlier layouts are moved there automatically.
+soundAlign looks for a new release on GitHub once a day, shortly after NVDA starts. This check does not run for copies installed from the Add-on Store or on secure screens.
 
-### 14. Automatic Update Check
+1. When a newer version exists, a dialog shows the new and installed versions.
+2. Press “Update now” to download it, or “Later” to skip.
+3. NVDA’s add-on installer then guides you through installation and restart.
+4. If the download is not possible, the releases page opens in your browser.
 
-Once a day, shortly after NVDA starts, soundAlign checks GitHub for a newer release. If one exists, a dialog offers **Update now** or **Later**. Choosing Update now downloads the release and hands it to NVDA's own add-on installer, which asks for confirmation and a restart. If the download fails, the releases page opens in your browser instead. The check is skipped when the add-on was installed from the Add-on Store.
+### Where Settings Are Stored
+
+Your settings are saved in the file ChaiChaimee\soundAlign\soundAlign.json inside your NVDA configuration folder. Settings from earlier file locations are moved there automatically.
 
 ## Support Me
 
@@ -148,4 +160,4 @@ If this tool has made your life easier, consider fueling the next update with a 
 
 Your support means the world. Let's build something great together
 
-© 2026 Chai Chaimee NVDA Add-on Released under GNU GPL
+© 2027 Chai Chaimee NVDA Add-on Released under GNU GPL

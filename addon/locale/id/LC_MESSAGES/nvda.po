@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: soundAlign 2026.11.0\n"
+"Project-Id-Version: soundAlign 2027.1.0\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-10-26 09:09+0700\n"
+"POT-Creation-Date: 2026-12-22 12:38+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Indonesian\n"
@@ -16,71 +16,83 @@ msgstr ""
 msgid "&Later"
 msgstr "&Nanti"
 
+#: soundAlignCore.py:707
+msgid "&Test All Settings"
+msgstr "Uji &Semua Pengaturan"
+
 #: update.py:171
 msgid "&Update now"
 msgstr "&Perbarui sekarang"
 
-#: soundAlignCore.py:1311
+#: soundAlignCore.py:1405
 msgid "...truncated"
 msgstr "...terpotong"
 
-#: soundAlignCore.py:688
+#: soundAlignCore.py:209
+msgid "8-bit game"
+msgstr "Game"
+
+#: soundAlignCore.py:768
 msgid "A preset named \"{name}\" already exists. Overwrite it?"
 msgstr "Preset dengan nama \"{name}\" sudah ada. Timpa?"
 
-#: soundAlignCore.py:535
+#: soundAlignCore.py:611
 msgid "Add reverb to progress tones"
 msgstr "Tambahkan reverb pada nada kemajuan"
 
-#: soundAlignCore.py:579
+#: soundAlignCore.py:655
 msgid "Add-on for direction override:"
 msgstr "Pengaya untuk pembalikan arah:"
 
-#: soundAlignCore.py:591
+#: soundAlignCore.py:667
 msgid "Add/update override"
 msgstr "Tambah/perbarui pembalikan"
 
-#: soundAlignCore.py:455
+#: soundAlignCore.py:531
 msgid "Addon beep volume (%):"
 msgstr "Volume bíp pengaya (%):"
 
-#: soundAlignCore.py:364
+#: soundAlignCore.py:419
 msgid "Addon beeps (High Frequency):"
 msgstr "Bip pengaya (Frekuensi Tinggi):"
 
-#: soundAlignCore.py:362
+#: soundAlignCore.py:417
 msgid "Addon beeps (Low Frequency):"
 msgstr "Bip pengaya (Frekuensi Rendah):"
 
-#: soundAlignCore.py:363
+#: soundAlignCore.py:418
 msgid "Addon beeps (Medium Frequency):"
 msgstr "Bip pengaya (Frekuensi Sedang):"
 
-#: soundAlignCore.py:620
+#: soundAlignCore.py:696
 msgid "Announce a heartbeat when progress stalls"
 msgstr "Umumkan detak jantung saat kemajuan terhenti"
 
-#: soundAlignCore.py:230
+#: soundAlignCore.py:278
 msgid "Balanced (recommended)"
 msgstr "Seimbang (disarankan)"
 
-#: soundAlignCore.py:515
+#: soundAlignCore.py:591
 msgid "Beep announcement interval:"
 msgstr "Interval pengumuman bip:"
 
-#: soundAlignCore.py:302
+#: soundAlignCore.py:212
+msgid "Bubble pop"
+msgstr "Gelembung meletup"
+
+#: soundAlignCore.py:350
 msgid "Cannot save settings. No write permission for configuration directory."
 msgstr "Tidak dapat menyimpan pengaturan. Tidak ada izin tulis untuk direktori konfigurasi."
 
-#: soundAlignCore.py:382
-#: soundAlignCore.py:387
-#: soundAlignCore.py:588
-#: soundAlignCore.py:729
-#: soundAlignCore.py:742
+#: soundAlignCore.py:438
+#: soundAlignCore.py:452
+#: soundAlignCore.py:664
+#: soundAlignCore.py:811
+#: soundAlignCore.py:824
 msgid "Center"
 msgstr "Tengah"
 
-#: soundAlignCore.py:175
+#: soundAlignCore.py:189
 msgid "Cosine"
 msgstr "Kosinus"
 
@@ -88,15 +100,19 @@ msgstr "Kosinus"
 msgid "Could not download the update. Opening the releases page."
 msgstr "Tidak dapat mengunduh pembaruan. Membuka halaman rilis."
 
-#: soundAlignCore.py:185
+#: soundAlignCore.py:214
+msgid "Crystal bell"
+msgstr "Bel kristal"
+
+#: soundAlignCore.py:199
 msgid "Cubic Root"
 msgstr "Akar Kubik"
 
-#: soundAlignCore.py:595
+#: soundAlignCore.py:671
 msgid "Current direction overrides:"
 msgstr "Pembalikan arah saat ini:"
 
-#: soundAlignCore.py:229
+#: soundAlignCore.py:277
 msgid "Custom (keep my current settings)"
 msgstr "Kustom (pertahankan pengaturan saya saat ini)"
 
@@ -104,298 +120,355 @@ msgstr "Kustom (pertahankan pengaturan saya saat ini)"
 msgid "Downloading {name} {version}"
 msgstr "Mengunduh {name} {version}"
 
-#: soundAlignCore.py:610
+#: soundAlignCore.py:686
 msgid "Duck amount (% lower while speaking):"
 msgstr "Jumlah peredaman (% lebih rendah saat berbicara):"
 
-#: soundAlignCore.py:606
+#: soundAlignCore.py:682
 msgid "Duck progress tone volume while NVDA is speaking"
 msgstr "Redupkan volume nada kemajuan saat NVDA berbicara"
 
-#: soundAlignCore.py:556
+#: soundAlignCore.py:632
 msgid "Exclude these add-ons from SoundAlign (their beeps will not be hooked):"
 msgstr "Kecualikan pengaya ini dari SoundAlign (bíp mereka tidak akan dikaitkan):"
 
-#: soundAlignCore.py:178
+#: soundAlignCore.py:192
 msgid "Exponential"
 msgstr "Eksponensial"
 
-#: soundAlignCore.py:429
+#: soundAlignCore.py:505
 msgid "Fade algorithm:"
 msgstr "Algoritme fade:"
 
-#: soundAlignCore.py:313
-#: soundAlignCore.py:899
+#: soundAlignCore.py:361
+#: soundAlignCore.py:985
 msgid "Failed to save settings. Please check permissions or config path."
 msgstr "Gagal menyimpan pengaturan. Periksa izin atau jalur konfigurasi."
 
-#: soundAlignCore.py:806
-#: soundAlignCore.py:847
+#: soundAlignCore.py:888
+#: soundAlignCore.py:929
 msgid "Frequency Range Error"
 msgstr "Kesalahan Rentang Frekuensi"
 
-#: soundAlignCore.py:176
+#: soundAlignCore.py:190
 # keep-identical
 msgid "Gaussian"
 msgstr "Gaussian"
 
-#: soundAlignCore.py:183
+#: soundAlignCore.py:208
+msgid "Glass stairs"
+msgstr "Tangga kaca"
+
+#: soundAlignCore.py:197
 msgid "Half Sine"
 msgstr "Setengah Sinus"
 
-#: soundAlignCore.py:624
+#: soundAlignCore.py:700
 msgid "Heartbeat interval (seconds):"
 msgstr "Interval detak jantung (detik):"
 
-#: soundAlignCore.py:382
-#: soundAlignCore.py:387
-#: soundAlignCore.py:588
-#: soundAlignCore.py:729
+#: soundAlignCore.py:225
+msgid "High beep sound style:"
+msgstr "Gaya suara bip tinggi:"
+
+#: soundAlignCore.py:211
+# keep-identical
+msgid "Laser zip"
+msgstr "Laser zip"
+
+#: soundAlignCore.py:438
+#: soundAlignCore.py:452
+#: soundAlignCore.py:664
+#: soundAlignCore.py:811
 msgid "Left"
 msgstr "Kiri"
 
-#: soundAlignCore.py:387
+#: soundAlignCore.py:452
 msgid "Left to Right"
 msgstr "Kiri ke Kanan"
 
-#: soundAlignCore.py:177
+#: soundAlignCore.py:191
 # keep-identical
 msgid "Linear"
 msgstr "Linear"
 
-#: soundAlignCore.py:179
+#: soundAlignCore.py:193
 msgid "Logarithmic"
 msgstr "Logaritmik"
 
-#: soundAlignCore.py:465
+#: soundAlignCore.py:223
+msgid "Low beep sound style:"
+msgstr "Gaya suara bip rendah:"
+
+#: soundAlignCore.py:541
 msgid "Master volume (%):"
 msgstr "Volume master (%):"
 
-#: soundAlignCore.py:495
+#: soundAlignCore.py:571
 msgid "Maximum frequency:"
 msgstr "Frekuensi maksimum:"
 
-#: soundAlignCore.py:805
-#: soundAlignCore.py:846
+#: soundAlignCore.py:224
+msgid "Medium beep sound style:"
+msgstr "Gaya suara titipan sedang:"
+
+#: soundAlignCore.py:887
+#: soundAlignCore.py:928
 msgid "Minimum frequency must be less than maximum frequency."
 msgstr "Frekuensi minimum harus lebih kecil dari frekuensi maksimum."
 
-#: soundAlignCore.py:485
+#: soundAlignCore.py:561
 msgid "Minimum frequency:"
 msgstr "Frekuensi minimum:"
 
-#: soundAlignCore.py:531
+#: soundAlignCore.py:607
 msgid "Mixed mode (speech + beep)"
 msgstr "Mode campuran (ucapan + bip)"
 
-#: soundAlignCore.py:409
+#: soundAlignCore.py:474
 msgid "New preset name:"
 msgstr "Nama preset baru:"
 
-#: soundAlignCore.py:1438
+#: soundAlignCore.py:1536
 msgid "Open SoundAlign settings (single tap), toggle SoundAlign on/off (double tap), or speak a status summary (triple tap)"
 msgstr "Buka pengaturan SoundAlign (ketuk sekali), aktif/nonaktifkan SoundAlign (ketuk dua kali), atau ucapkan ringkasan status (ketuk tiga kali)"
 
-#: soundAlignCore.py:1276
+#: soundAlignCore.py:1370
 msgid "Operation may be stuck at {percent}%"
 msgstr "Operasi mungkin macet di {percent}%"
 
-#: soundAlignCore.py:149
+#: soundAlignCore.py:163
 msgid "Original Tone Beep"
 msgstr "Bip Nada Asli"
 
-#: soundAlignCore.py:586
+#: soundAlignCore.py:446
+msgid "Original beep"
+msgstr "Bunyi asli"
+
+#: soundAlignCore.py:662
 msgid "Override direction:"
 msgstr "Arahkan pembalikan:"
 
-#: soundAlignCore.py:689
+#: soundAlignCore.py:769
 msgid "Overwrite Preset"
 msgstr "Timpa Preset"
 
-#: soundAlignCore.py:835
+#: soundAlignCore.py:206
+msgid "Pixel hop"
+msgstr "Lompat piksel"
+
+#: soundAlignCore.py:207
+msgid "Pixel sparkle"
+msgstr "Kelap-kelip piksel"
+
+#: soundAlignCore.py:205
+msgid "Pixel stairs"
+msgstr "Tangga piksel"
+
+#: soundAlignCore.py:917
 msgid "Please select valid minimum and maximum frequencies."
 msgstr "Silakan pilih frekuensi minimum dan maksimum yang valid."
 
-#: soundAlignCore.py:672
+#: soundAlignCore.py:752
 msgid "Please type a name for the new preset first."
 msgstr "Silakan ketik nama untuk preset baru terlebih dahulu."
 
-#: soundAlignCore.py:713
+#: soundAlignCore.py:210
+msgid "Power up"
+msgstr "Nyalakan"
+
+#: soundAlignCore.py:795
 msgid "Preset \"{name}\" saved"
 msgstr "Preset \"{name}\" disimpan"
 
-#: soundAlignCore.py:673
+#: soundAlignCore.py:753
 msgid "Preset Name Required"
 msgstr "Nama Preset Wajib Diisi"
 
-#: soundAlignCore.py:680
+#: soundAlignCore.py:760
 msgid "Preset Name Reserved"
 msgstr "Nama Preset Dipesan"
 
-#: soundAlignCore.py:389
+#: soundAlignCore.py:454
 msgid "Progress indicator:"
 msgstr "Indikator kemajuan:"
 
-#: soundAlignCore.py:401
+#: soundAlignCore.py:466
 msgid "Progress sound preset:"
 msgstr "Prasetel suara kemajuan:"
 
-#: soundAlignCore.py:1376
+#: soundAlignCore.py:1468
 msgid "Progress test not available. Audio output could not be initialized."
 msgstr "Tes kemajuan tidak tersedia. Output audio tidak dapat diinisialisasi."
 
-#: soundAlignCore.py:417
+#: soundAlignCore.py:482
 msgid "Progress tone:"
 msgstr "Nada kemajuan:"
 
-#: soundAlignCore.py:440
+#: soundAlignCore.py:516
 msgid "Progress volume (%):"
 msgstr "Volume kemajuan (%):"
 
-#: soundAlignCore.py:232
+#: soundAlignCore.py:280
 msgid "Prominent / clear"
 msgstr "Menonjol / jelas"
 
-#: soundAlignCore.py:186
+#: soundAlignCore.py:200
 msgid "Quadratic"
 msgstr "Kuadratik"
 
-#: soundAlignCore.py:182
+#: soundAlignCore.py:196
 msgid "Quarter Sine"
 msgstr "Seperempat Sinus"
 
-#: soundAlignCore.py:599
+#: soundAlignCore.py:675
 msgid "Remove selected override"
 msgstr "Hapus penggantian yang dipilih"
 
-#: soundAlignCore.py:382
-#: soundAlignCore.py:387
-#: soundAlignCore.py:588
-#: soundAlignCore.py:729
+#: soundAlignCore.py:438
+#: soundAlignCore.py:452
+#: soundAlignCore.py:664
+#: soundAlignCore.py:811
 msgid "Right"
 msgstr "Kanan"
 
-#: soundAlignCore.py:387
+#: soundAlignCore.py:452
 msgid "Right to Left"
 msgstr "Kanan ke Kiri"
 
-#: soundAlignCore.py:180
+#: soundAlignCore.py:500
+msgid "Rising volume"
+msgstr "Volume naik"
+
+#: soundAlignCore.py:215
+msgid "Robot chirp"
+msgstr "Kicau robot"
+
+#: soundAlignCore.py:194
 msgid "S-Curve"
 msgstr "Kurva S"
 
-#: soundAlignCore.py:303
-#: soundAlignCore.py:314
-#: soundAlignCore.py:900
+#: soundAlignCore.py:351
+#: soundAlignCore.py:362
+#: soundAlignCore.py:986
 msgid "Save Error"
 msgstr "Kesalahan Simpan"
 
-#: soundAlignCore.py:412
+#: soundAlignCore.py:477
 msgid "Save current settings as preset"
 msgstr "Simpan pengaturan saat ini sebagai preset"
 
-#: soundAlignCore.py:147
+#: soundAlignCore.py:161
 msgid "Sawtooth"
 msgstr "Gigi Gergaji"
 
-#: soundAlignCore.py:836
+#: soundAlignCore.py:918
 msgid "Settings Error"
 msgstr "Kesalahan Pengaturan"
 
-#: soundAlignCore.py:145
-#: soundAlignCore.py:181
+#: soundAlignCore.py:159
+#: soundAlignCore.py:195
 msgid "Sine"
 msgstr "Sinus"
 
-#: soundAlignCore.py:368
-#: soundAlignCore.py:906
+#: soundAlignCore.py:204
+msgid "Soft glide"
+msgstr "Geseran lembut"
+
+#: soundAlignCore.py:493
+msgid "Sound style:"
+msgstr "Gaya suara:"
+
+#: soundAlignCore.py:423
+#: soundAlignCore.py:992
 msgid "SoundAlign"
 msgstr "SoundAlign"
 
-#: soundAlignCore.py:1300
+#: soundAlignCore.py:1394
 msgid "SoundAlign is {state}"
 msgstr "SoundAlign adalah {state}"
 
-#: soundAlignCore.py:1486
+#: soundAlignCore.py:1584
 msgid "SoundAlign off"
 msgstr "SoundAlign nonaktif"
 
-#: soundAlignCore.py:1484
+#: soundAlignCore.py:1582
 msgid "SoundAlign on"
 msgstr "SoundAlign aktif"
 
-#: soundAlignCore.py:1315
+#: soundAlignCore.py:1409
 msgid "SoundAlign: could not read status"
 msgstr "SoundAlign: tidak dapat membaca status"
 
-#: soundAlignCore.py:505
+#: soundAlignCore.py:581
 msgid "Speech announcement interval:"
 msgstr "Interval pengumuman ucapan:"
 
-#: soundAlignCore.py:148
+#: soundAlignCore.py:162
 msgid "Square"
 msgstr "Kotak"
 
-#: soundAlignCore.py:184
+#: soundAlignCore.py:198
 msgid "Square Root"
 msgstr "Akar Kuadrat"
 
-#: soundAlignCore.py:1279
+#: soundAlignCore.py:1373
 msgid "Still working, {percent}%"
 msgstr "Masih memproses, {percent}%"
 
-#: soundAlignCore.py:231
+#: soundAlignCore.py:279
 msgid "Subtle / quiet"
 msgstr "Halus / pelan"
 
-#: soundAlignCore.py:631
-msgid "Test All Settings"
-msgstr "Uji Semua Pengaturan"
-
-#: soundAlignCore.py:818
+#: soundAlignCore.py:900
 msgid "Test already in progress"
 msgstr "Uji coba sedang berlangsung"
 
-#: soundAlignCore.py:679
+#: soundAlignCore.py:759
 msgid "That name is reserved for a built-in preset. Please choose a different name."
 msgstr "Nama tersebut dicadangkan untuk preset bawaan. Pilih nama lain."
 
-#: soundAlignCore.py:524
+#: soundAlignCore.py:600
 msgid "Time-based announcement (seconds, 0=disabled):"
 msgstr "Pengumuman berdasarkan waktu (detik, 0=nonaktif):"
 
-#: soundAlignCore.py:146
+#: soundAlignCore.py:160
 msgid "Triangle"
 msgstr "Segitiga"
 
-#: soundAlignCore.py:1303
+#: soundAlignCore.py:213
+msgid "Wood tap"
+msgstr "Ketukan kayu"
+
+#: soundAlignCore.py:1397
 msgid "audio output ready"
 msgstr "keluaran audio siap"
 
-#: soundAlignCore.py:1303
+#: soundAlignCore.py:1397
 msgid "audio output unavailable"
 msgstr "keluaran audio tidak tersedia"
 
-#: soundAlignCore.py:1300
+#: soundAlignCore.py:1394
 msgid "off"
 msgstr "mati"
 
-#: soundAlignCore.py:1300
+#: soundAlignCore.py:1394
 msgid "on"
 msgstr "nyala"
 
-#: soundAlignCore.py:722
+#: soundAlignCore.py:804
 msgid "{addonName} checked"
 msgstr "{addonName} dicentang"
 
-#: soundAlignCore.py:725
+#: soundAlignCore.py:807
 msgid "{addonName} not checked"
 msgstr "{addonName} tidak dicentang"
 
-#: soundAlignCore.py:1301
+#: soundAlignCore.py:1395
 msgid "{count} add-ons excluded"
 msgstr "{count} pengaya dikecualikan"
 
-#: soundAlignCore.py:1302
+#: soundAlignCore.py:1396
 msgid "{count} direction overrides"
 msgstr "{count} penggantian arah"
 
@@ -411,8 +484,8 @@ msgstr ""
 "{name} {new} tersedia (terpasang: {old}).\n"
 "Perbarui sekarang?"
 
-#: soundAlignCore.py:1159
-#: soundAlignCore.py:1166
-#: soundAlignCore.py:1172
+#: soundAlignCore.py:1234
+#: soundAlignCore.py:1241
+#: soundAlignCore.py:1247
 msgid "{percent}% complete"
 msgstr "{percent}% selesai"

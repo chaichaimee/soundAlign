@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: soundAlign 2026.11.0\n"
+"Project-Id-Version: soundAlign 2027.1.0\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-10-26 09:09+0700\n"
+"POT-Creation-Date: 2026-12-22 12:38+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Italian\n"
@@ -16,87 +16,107 @@ msgstr ""
 msgid "&Later"
 msgstr "&Posteriormente"
 
+#: soundAlignCore.py:707
+# keep-identical
+msgid "&Test All Settings"
+msgstr "&Test All Settings"
+
 #: update.py:171
 msgid "&Update now"
 msgstr "&Actualizar ahora"
 
-#: soundAlignCore.py:1311
+#: soundAlignCore.py:1405
 msgid "...truncated"
-msgstr "...трункейтед"
+msgstr "...troncato"
 
-#: soundAlignCore.py:688
+#: soundAlignCore.py:209
+# keep-identical
+msgid "8-bit game"
+msgstr "8-bit game"
+
+#: soundAlignCore.py:768
 msgid "A preset named \"{name}\" already exists. Overwrite it?"
-msgstr "Ya existe un ajuste preestablecido llamado \"{name}\". ¿Sobrescribirlo?"
+msgstr "Esiste già un preset denominato \"{name}\". Vuoi sovrascriverlo?"
 
-#: soundAlignCore.py:535
+#: soundAlignCore.py:611
 msgid "Add reverb to progress tones"
 msgstr "Aggiungi riverbero ai toni di avanzamento"
 
-#: soundAlignCore.py:579
+#: soundAlignCore.py:655
 msgid "Add-on for direction override:"
 msgstr "Complemento para inversión de dirección:"
 
-#: soundAlignCore.py:591
+#: soundAlignCore.py:667
 msgid "Add/update override"
-msgstr "Añadir/actualizar inversión"
+msgstr "Aggiungi/aggiorna sovrascrittura"
 
-#: soundAlignCore.py:455
+#: soundAlignCore.py:531
 msgid "Addon beep volume (%):"
 msgstr "Volumen del pitido del complemento (%):"
 
-#: soundAlignCore.py:364
+#: soundAlignCore.py:419
 msgid "Addon beeps (High Frequency):"
 msgstr "Bip dell'addon (alta frequenza):"
 
-#: soundAlignCore.py:362
+#: soundAlignCore.py:417
 msgid "Addon beeps (Low Frequency):"
 msgstr "Bip dell'addon (bassa frequenza):"
 
-#: soundAlignCore.py:363
+#: soundAlignCore.py:418
 msgid "Addon beeps (Medium Frequency):"
 msgstr "Bip dell'addon (frequenza media):"
 
-#: soundAlignCore.py:620
+#: soundAlignCore.py:696
 msgid "Announce a heartbeat when progress stalls"
-msgstr "Anunciar un latido cuando el progreso se detenga"
+msgstr "Annuncia un segnale acustico quando l'avanzamento si blocca"
 
-#: soundAlignCore.py:230
+#: soundAlignCore.py:278
 msgid "Balanced (recommended)"
 msgstr "Bilanciato (consigliato)"
 
-#: soundAlignCore.py:515
+#: soundAlignCore.py:591
 msgid "Beep announcement interval:"
 msgstr "Intervallo di annuncio bip:"
 
-#: soundAlignCore.py:302
+#: soundAlignCore.py:212
+# keep-identical
+msgid "Bubble pop"
+msgstr "Bubble pop"
+
+#: soundAlignCore.py:350
 msgid "Cannot save settings. No write permission for configuration directory."
 msgstr "Impossibile salvare le impostazioni. Nessun permesso di scrittura per la directory di configurazione."
 
-#: soundAlignCore.py:382
-#: soundAlignCore.py:387
-#: soundAlignCore.py:588
-#: soundAlignCore.py:729
-#: soundAlignCore.py:742
+#: soundAlignCore.py:438
+#: soundAlignCore.py:452
+#: soundAlignCore.py:664
+#: soundAlignCore.py:811
+#: soundAlignCore.py:824
 msgid "Center"
 msgstr "Centro"
 
-#: soundAlignCore.py:175
+#: soundAlignCore.py:189
 msgid "Cosine"
 msgstr "Coseno"
 
 #: update.py:255
 msgid "Could not download the update. Opening the releases page."
-msgstr "No se pudo descargar la actualización. Abriendo la página de versiones."
+msgstr "Impossibile scaricare l'aggiornamento. Apertura della pagina delle versioni."
 
-#: soundAlignCore.py:185
+#: soundAlignCore.py:214
+# keep-identical
+msgid "Crystal bell"
+msgstr "Crystal bell"
+
+#: soundAlignCore.py:199
 msgid "Cubic Root"
 msgstr "Radice cubica"
 
-#: soundAlignCore.py:595
+#: soundAlignCore.py:671
 msgid "Current direction overrides:"
 msgstr "Inversiones de dirección actuales:"
 
-#: soundAlignCore.py:229
+#: soundAlignCore.py:277
 msgid "Custom (keep my current settings)"
 msgstr "Personalizzato (mantieni le mie impostazioni correnti)"
 
@@ -104,313 +124,384 @@ msgstr "Personalizzato (mantieni le mie impostazioni correnti)"
 msgid "Downloading {name} {version}"
 msgstr "Descargando {name} {version}"
 
-#: soundAlignCore.py:610
+#: soundAlignCore.py:686
 msgid "Duck amount (% lower while speaking):"
-msgstr "Nivel de atenuación (% más bajo mientras habla):"
+msgstr "Quantità di attenuazione (% inferiore durante la parlata):"
 
-#: soundAlignCore.py:606
+#: soundAlignCore.py:682
 msgid "Duck progress tone volume while NVDA is speaking"
-msgstr "Atenuar el volumen del tono de progreso mientras NVDA habla"
+msgstr "Volume del tono di attenuazione mentre NVDA sta parlando"
 
-#: soundAlignCore.py:556
+#: soundAlignCore.py:632
 msgid "Exclude these add-ons from SoundAlign (their beeps will not be hooked):"
-msgstr "Excluir estos complementos de SoundAlign (sus pitidos no serán interceptados):"
+msgstr "Escludi questi componenti aggiuntivi da SoundAlign (i loro segnali acustici non verranno intercettati):"
 
-#: soundAlignCore.py:178
+#: soundAlignCore.py:192
 msgid "Exponential"
 msgstr "Esponenziale"
 
-#: soundAlignCore.py:429
+#: soundAlignCore.py:505
 msgid "Fade algorithm:"
 msgstr "Algoritmo di dissolvenza:"
 
-#: soundAlignCore.py:313
-#: soundAlignCore.py:899
+#: soundAlignCore.py:361
+#: soundAlignCore.py:985
 msgid "Failed to save settings. Please check permissions or config path."
 msgstr "Impossibile salvare le impostazioni. Controllare i permessi o il percorso di configurazione."
 
-#: soundAlignCore.py:806
-#: soundAlignCore.py:847
+#: soundAlignCore.py:888
+#: soundAlignCore.py:929
 msgid "Frequency Range Error"
 msgstr "Errore intervallo di frequenza"
 
-#: soundAlignCore.py:176
+#: soundAlignCore.py:190
 msgid "Gaussian"
 msgstr "Gaussiano"
 
-#: soundAlignCore.py:183
+#: soundAlignCore.py:208
+# keep-identical
+msgid "Glass stairs"
+msgstr "Glass stairs"
+
+#: soundAlignCore.py:197
 msgid "Half Sine"
 msgstr "Mezza sinusoide"
 
-#: soundAlignCore.py:624
+#: soundAlignCore.py:700
 msgid "Heartbeat interval (seconds):"
 msgstr "Intervalo de latido (segundos):"
 
-#: soundAlignCore.py:382
-#: soundAlignCore.py:387
-#: soundAlignCore.py:588
-#: soundAlignCore.py:729
+#: soundAlignCore.py:225
+# keep-identical
+msgid "High beep sound style:"
+msgstr "High beep sound style:"
+
+#: soundAlignCore.py:211
+# keep-identical
+msgid "Laser zip"
+msgstr "Laser zip"
+
+#: soundAlignCore.py:438
+#: soundAlignCore.py:452
+#: soundAlignCore.py:664
+#: soundAlignCore.py:811
 msgid "Left"
 msgstr "Sinistra"
 
-#: soundAlignCore.py:387
+#: soundAlignCore.py:452
 msgid "Left to Right"
 msgstr "Da sinistra a destra"
 
-#: soundAlignCore.py:177
+#: soundAlignCore.py:191
 msgid "Linear"
 msgstr "Lineare"
 
-#: soundAlignCore.py:179
+#: soundAlignCore.py:193
 msgid "Logarithmic"
 msgstr "Logaritmico"
 
-#: soundAlignCore.py:465
+#: soundAlignCore.py:223
+# keep-identical
+msgid "Low beep sound style:"
+msgstr "Low beep sound style:"
+
+#: soundAlignCore.py:541
 msgid "Master volume (%):"
 msgstr "Volume principale (%):"
 
-#: soundAlignCore.py:495
+#: soundAlignCore.py:571
 msgid "Maximum frequency:"
 msgstr "Frequenza massima:"
 
-#: soundAlignCore.py:805
-#: soundAlignCore.py:846
+#: soundAlignCore.py:224
+# keep-identical
+msgid "Medium beep sound style:"
+msgstr "Medium beep sound style:"
+
+#: soundAlignCore.py:887
+#: soundAlignCore.py:928
 msgid "Minimum frequency must be less than maximum frequency."
 msgstr "La frequenza minima deve essere inferiore alla frequenza massima."
 
-#: soundAlignCore.py:485
+#: soundAlignCore.py:561
 msgid "Minimum frequency:"
 msgstr "Frequenza minima:"
 
-#: soundAlignCore.py:531
+#: soundAlignCore.py:607
 msgid "Mixed mode (speech + beep)"
 msgstr "Modalità mista (voce + bip)"
 
-#: soundAlignCore.py:409
+#: soundAlignCore.py:474
 msgid "New preset name:"
 msgstr "Nombre del nuevo ajuste preestablecido:"
 
-#: soundAlignCore.py:1438
+#: soundAlignCore.py:1536
 msgid "Open SoundAlign settings (single tap), toggle SoundAlign on/off (double tap), or speak a status summary (triple tap)"
-msgstr "Abrir la configuración de SoundAlign (un toque), activar/desactivar SoundAlign (dos toques), o anunciar un resumen de estado (tres toques)"
+msgstr "Apri le impostazioni di SoundAlign (un tocco), attiva/disattiva SoundAlign (doppio tocco) o pronuncia un riepilogo dello stato (triplo tocco)"
 
-#: soundAlignCore.py:1276
+#: soundAlignCore.py:1370
 msgid "Operation may be stuck at {percent}%"
-msgstr "La operación puede estar detenida en el {percent}%"
+msgstr "L'operazione potrebbe essere bloccata al {percent}%"
 
-#: soundAlignCore.py:149
+#: soundAlignCore.py:163
 msgid "Original Tone Beep"
 msgstr "Bip tono originale"
 
-#: soundAlignCore.py:586
+#: soundAlignCore.py:446
+# keep-identical
+msgid "Original beep"
+msgstr "Original beep"
+
+#: soundAlignCore.py:662
 msgid "Override direction:"
 msgstr "Invertir dirección:"
 
-#: soundAlignCore.py:689
+#: soundAlignCore.py:769
 msgid "Overwrite Preset"
 msgstr "Sobrescribir ajuste preestablecido"
 
-#: soundAlignCore.py:835
+#: soundAlignCore.py:206
+# keep-identical
+msgid "Pixel hop"
+msgstr "Pixel hop"
+
+#: soundAlignCore.py:207
+# keep-identical
+msgid "Pixel sparkle"
+msgstr "Pixel sparkle"
+
+#: soundAlignCore.py:205
+# keep-identical
+msgid "Pixel stairs"
+msgstr "Pixel stairs"
+
+#: soundAlignCore.py:917
 msgid "Please select valid minimum and maximum frequencies."
 msgstr "Selezionare frequenze minime e massime valide."
 
-#: soundAlignCore.py:672
+#: soundAlignCore.py:752
 msgid "Please type a name for the new preset first."
-msgstr "Por favor, escriba primero un nombre para el nuevo ajuste preestablecido."
+msgstr "Digitare prima un nome per il nuovo predefinito."
 
-#: soundAlignCore.py:713
+#: soundAlignCore.py:210
+# keep-identical
+msgid "Power up"
+msgstr "Power up"
+
+#: soundAlignCore.py:795
 msgid "Preset \"{name}\" saved"
-msgstr "사전 \"{name}\"이(가) 저장되었습니다."
+msgstr "Predefinito \"{name}\" salvato"
 
-#: soundAlignCore.py:673
+#: soundAlignCore.py:753
 msgid "Preset Name Required"
-msgstr "사전 이름이 필요합니다."
+msgstr "Nome predefinito obbligatorio"
 
-#: soundAlignCore.py:680
+#: soundAlignCore.py:760
 msgid "Preset Name Reserved"
-msgstr "예약된 사전 이름입니다."
+msgstr "Nome predefinito riservato"
 
-#: soundAlignCore.py:389
+#: soundAlignCore.py:454
 msgid "Progress indicator:"
 msgstr "Indicatore di avanzamento:"
 
-#: soundAlignCore.py:401
+#: soundAlignCore.py:466
 msgid "Progress sound preset:"
 msgstr "Preset suono di avanzamento:"
 
-#: soundAlignCore.py:1376
+#: soundAlignCore.py:1468
 msgid "Progress test not available. Audio output could not be initialized."
 msgstr "Test di avanzamento non disponibile. Impossibile inizializzare l'uscita audio."
 
-#: soundAlignCore.py:417
+#: soundAlignCore.py:482
 msgid "Progress tone:"
 msgstr "Tono di avanzamento:"
 
-#: soundAlignCore.py:440
+#: soundAlignCore.py:516
 msgid "Progress volume (%):"
-msgstr "진행 음량 (%):"
+msgstr "Volume di avanzamento (%):"
 
-#: soundAlignCore.py:232
+#: soundAlignCore.py:280
 msgid "Prominent / clear"
 msgstr "Prominente / chiaro"
 
-#: soundAlignCore.py:186
+#: soundAlignCore.py:200
 msgid "Quadratic"
 msgstr "Quadratico"
 
-#: soundAlignCore.py:182
+#: soundAlignCore.py:196
 msgid "Quarter Sine"
 msgstr "Quarto di sinusoide"
 
-#: soundAlignCore.py:599
+#: soundAlignCore.py:675
 msgid "Remove selected override"
-msgstr "선택한 재정의 제거"
+msgstr "Rimuovi sovrascrittura selezionata"
 
-#: soundAlignCore.py:382
-#: soundAlignCore.py:387
-#: soundAlignCore.py:588
-#: soundAlignCore.py:729
+#: soundAlignCore.py:438
+#: soundAlignCore.py:452
+#: soundAlignCore.py:664
+#: soundAlignCore.py:811
 msgid "Right"
 msgstr "Destra"
 
-#: soundAlignCore.py:387
+#: soundAlignCore.py:452
 msgid "Right to Left"
 msgstr "Da destra a sinistra"
 
-#: soundAlignCore.py:180
+#: soundAlignCore.py:500
+# keep-identical
+msgid "Rising volume"
+msgstr "Rising volume"
+
+#: soundAlignCore.py:215
+# keep-identical
+msgid "Robot chirp"
+msgstr "Robot chirp"
+
+#: soundAlignCore.py:194
 msgid "S-Curve"
 msgstr "Curva a S"
 
-#: soundAlignCore.py:303
-#: soundAlignCore.py:314
-#: soundAlignCore.py:900
+#: soundAlignCore.py:351
+#: soundAlignCore.py:362
+#: soundAlignCore.py:986
 msgid "Save Error"
 msgstr "Errore di salvataggio"
 
-#: soundAlignCore.py:412
+#: soundAlignCore.py:477
 msgid "Save current settings as preset"
-msgstr "현재설정을 사전으로 저장"
+msgstr "Salva le impostazioni correnti come preset"
 
-#: soundAlignCore.py:147
+#: soundAlignCore.py:161
 msgid "Sawtooth"
 msgstr "Dente di sega"
 
-#: soundAlignCore.py:836
+#: soundAlignCore.py:918
 msgid "Settings Error"
 msgstr "Errore impostazioni"
 
-#: soundAlignCore.py:145
-#: soundAlignCore.py:181
+#: soundAlignCore.py:159
+#: soundAlignCore.py:195
 msgid "Sine"
 msgstr "Seno"
 
-#: soundAlignCore.py:368
-#: soundAlignCore.py:906
+#: soundAlignCore.py:204
+# keep-identical
+msgid "Soft glide"
+msgstr "Soft glide"
+
+#: soundAlignCore.py:493
+# keep-identical
+msgid "Sound style:"
+msgstr "Sound style:"
+
+#: soundAlignCore.py:423
+#: soundAlignCore.py:992
 msgid "SoundAlign"
 msgstr "SoundAlign"
 
-#: soundAlignCore.py:1300
+#: soundAlignCore.py:1394
 msgid "SoundAlign is {state}"
 msgstr "SoundAlign이 {state} 상태입니다."
 
-#: soundAlignCore.py:1486
+#: soundAlignCore.py:1584
 msgid "SoundAlign off"
 msgstr "SoundAlign disattivato"
 
-#: soundAlignCore.py:1484
+#: soundAlignCore.py:1582
 msgid "SoundAlign on"
 msgstr "SoundAlign attivato"
 
-#: soundAlignCore.py:1315
+#: soundAlignCore.py:1409
 msgid "SoundAlign: could not read status"
 msgstr "SoundAlign: 상태를 읽을 수 없습니다."
 
-#: soundAlignCore.py:505
+#: soundAlignCore.py:581
 msgid "Speech announcement interval:"
 msgstr "Intervallo di annuncio vocale:"
 
-#: soundAlignCore.py:148
+#: soundAlignCore.py:162
 msgid "Square"
 msgstr "Onda quadra"
 
-#: soundAlignCore.py:184
+#: soundAlignCore.py:198
 msgid "Square Root"
 msgstr "Radice quadrata"
 
-#: soundAlignCore.py:1279
+#: soundAlignCore.py:1373
 msgid "Still working, {percent}%"
-msgstr "작업 중, {percent}%"
+msgstr "Lavorazione in corso, {percent}%"
 
-#: soundAlignCore.py:231
+#: soundAlignCore.py:279
 msgid "Subtle / quiet"
 msgstr "Sottile / silenzioso"
 
-#: soundAlignCore.py:631
-msgid "Test All Settings"
-msgstr "Testa tutte le impostazioni"
-
-#: soundAlignCore.py:818
+#: soundAlignCore.py:900
 msgid "Test already in progress"
 msgstr "Test già in corso"
 
-#: soundAlignCore.py:679
+#: soundAlignCore.py:759
 msgid "That name is reserved for a built-in preset. Please choose a different name."
-msgstr "이 이름은 기본 사전용으로 예약되어 있습니다. 다른 이름을 선택하십시오."
+msgstr "Questo nome è riservato a un predefinito incorporato. Scegli un nome diverso."
 
-#: soundAlignCore.py:524
+#: soundAlignCore.py:600
 msgid "Time-based announcement (seconds, 0=disabled):"
 msgstr "Annuncio basato sul tempo (secondi, 0=disabilitato):"
 
-#: soundAlignCore.py:146
+#: soundAlignCore.py:160
 msgid "Triangle"
 msgstr "Triangolo"
 
-#: soundAlignCore.py:1303
+#: soundAlignCore.py:213
+# keep-identical
+msgid "Wood tap"
+msgstr "Wood tap"
+
+#: soundAlignCore.py:1397
 msgid "audio output ready"
-msgstr "오디오 출력 준비됨"
+msgstr "output audio pronto"
 
-#: soundAlignCore.py:1303
+#: soundAlignCore.py:1397
 msgid "audio output unavailable"
-msgstr "오디오 출력을 사용할 수 없음"
+msgstr "output audio non disponibile"
 
-#: soundAlignCore.py:1300
+#: soundAlignCore.py:1394
 msgid "off"
 msgstr "disattivato"
 
-#: soundAlignCore.py:1300
+#: soundAlignCore.py:1394
 msgid "on"
 msgstr "attivato"
 
-#: soundAlignCore.py:722
+#: soundAlignCore.py:804
 msgid "{addonName} checked"
-msgstr "{addonName} 선택됨"
+msgstr "{addonName} selezionato"
 
-#: soundAlignCore.py:725
+#: soundAlignCore.py:807
 msgid "{addonName} not checked"
-msgstr "{addonName} 선택되지 않음"
+msgstr "{addonName} non selezionato"
 
-#: soundAlignCore.py:1301
+#: soundAlignCore.py:1395
 msgid "{count} add-ons excluded"
-msgstr "{count}개의 추가 기능이 제외됨"
+msgstr "{count} componenti aggiuntivi esclusi"
 
-#: soundAlignCore.py:1302
+#: soundAlignCore.py:1396
 msgid "{count} direction overrides"
-msgstr "{count}개의 방향 재정의"
+msgstr "{count} inversioni di direzione"
 
 #: update.py:159
 msgid "{name} update"
-msgstr "{name} 업데이트"
+msgstr "Aggiornamento di {name}"
 
 #: update.py:164
 msgid ""
 "{name} {new} is available (installed: {old}).\n"
 "Update now?"
 msgstr ""
-"{name} {new} 버전을 사용할 수 있습니다 (설치됨: {old}).\n"
-"지금 업데이트하시겠습니까?"
+"{name} {new} è disponibile (installato: {old}).\n"
+"Aggiornare ora?"
 
-#: soundAlignCore.py:1159
-#: soundAlignCore.py:1166
-#: soundAlignCore.py:1172
+#: soundAlignCore.py:1234
+#: soundAlignCore.py:1241
+#: soundAlignCore.py:1247
 msgid "{percent}% complete"
 msgstr "{percent}% completato"

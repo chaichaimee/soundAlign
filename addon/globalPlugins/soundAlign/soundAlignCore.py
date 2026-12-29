@@ -2,6 +2,7 @@
 
 import sys
 import os
+import math
 import shutil
 import threading
 import time
@@ -15,6 +16,7 @@ import tones
 import ui
 import synthDriverHandler
 import speech
+from speech.extensions import speechCanceled
 import addonHandler
 from logHandler import log
 import scriptHandler
@@ -22,6 +24,7 @@ from scriptHandler import script
 import api
 import UIAHandler
 from NVDAObjects import NVDAObject
+import watchdog
 import winsound
 from core import callLater
 
@@ -46,6 +49,8 @@ if plugin_dir not in sys.path:
 from .soundUtils import (
 	SoundProcessor,
 	fraction_to_gain,
+	pan_gains,
+	PROGRESS_STYLES,
 	LEFT,
 	RIGHT,
 	LEFT_TO_RIGHT,
@@ -76,6 +81,9 @@ DEFAULT_SETTINGS = {
 	"addonBeepDirectionA": LEFT,
 	"addonBeepDirectionC": CENTER,
 	"addonBeepDirectionB": RIGHT,
+	"addonBeepStyleLow": "beep",
+	"addonBeepStyleMedium": "beep",
+	"addonBeepStyleHigh": "beep",
 	"isActive": True,
 	"waveformType": 0,
 	"fadeAlgorithm": "cosine",
@@ -90,6 +98,8 @@ DEFAULT_SETTINGS = {
 	# Users can opt in from the settings panel once they've confirmed
 	# their system handles the base feature set well.
 	"progressReverb": False,
+	"soundStyle": "glide",
+	"risingVolume": False,
 	"masterVolume": 100,
 	"beepVolume": 100,
 	# Internal (folder) names of add-ons that should NOT have their
@@ -107,7 +117,7 @@ DEFAULT_SETTINGS = {
 	# Auto-duck: temporarily lowers progress-tone volume while NVDA speech
 	# is actually producing audio, restoring it once speech finishes, so a
 	# progress sweep doesn't compete with SayAll/dictation. See
-	# GlobalPlugin._onSynthPreSpeak/_onSynthDoneSpeaking.
+	# GlobalPlugin._onSynthPreSpeak/_onSpeechEnded.
 	"autoDuckEnabled": True,
 	"autoDuckPercent": 50,
 	# Heartbeat: periodic reminder that a long-running operation is still
@@ -125,17 +135,22 @@ DEFAULT_SETTINGS = {
 ADDON_BEEP_LOW_MAX_FREQ = 500
 ADDON_BEEP_HIGH_MIN_FREQ = 1500
 
-# NVDA's own core computes the pitch for progress-bar beeps linearly across
-# a FIXED 110-1760Hz range, entirely independent of this add-on's own
-# "Minimum/Maximum frequency" settings (which only control the pitch of
-# SoundAlign's own re-rendered progress tone). These two ranges used to be
-# conflated -- decoding NVDA's incoming hz using the user's own configured
-# render range -- which broke as soon as they didn't match (e.g. picking
-# the "Subtle" preset's 300-900Hz range), producing wildly wrong percent
-# values and therefore an erratic, non-monotonic pan sweep. Always decode
-# using NVDA's real, fixed range instead.
-NVDA_PROGRESS_MIN_PITCH = 110
-NVDA_PROGRESS_MAX_PITCH = 1760
+# NVDA raises the progress beep exponentially: minimum pitch * 2 ** (percent / 25).
+NVDA_DEFAULT_PROGRESS_MIN_PITCH = 110
+
+
+def getNvdaProgressMinPitch():
+	try:
+		return float(config.conf["presentation"]["progressBarUpdates"]["beepMinHZ"])
+	except (KeyError, TypeError, ValueError):
+		return float(NVDA_DEFAULT_PROGRESS_MIN_PITCH)
+
+
+def percentFromProgressPitch(hz, minPitch):
+	if hz <= 0 or minPitch <= 0:
+		return 0.0
+	return max(0.0, min(100.0, round(25 * math.log2(hz / minPitch), 2)))
+
 
 # Step size applied to percent-based spin controls' up/down arrows (e.g.
 # Volume %); see SoundAlignSettingsPanel._onPercentSpinChanged.
@@ -185,6 +200,40 @@ FADE_NAMES = {
 	"cubic_root": _("Cubic Root"),
 	"quadratic": _("Quadratic")
 }
+
+STYLE_NAMES = {
+	"glide": _("Soft glide"),
+	"pixel_stairs": _("Pixel stairs"),
+	"pixel_hop": _("Pixel hop"),
+	"pixel_sparkle": _("Pixel sparkle"),
+	"glass_stairs": _("Glass stairs"),
+	"game_8bit": _("8-bit game"),
+	"power_up": _("Power up"),
+	"laser_zip": _("Laser zip"),
+	"bubble_pop": _("Bubble pop"),
+	"wood_tap": _("Wood tap"),
+	"crystal_bell": _("Crystal bell"),
+	"robot_chirp": _("Robot chirp")
+}
+
+# "beep" is NVDA's plain tone; the rest are the progress sound styles.
+BEEP_STYLES = ("beep",) + PROGRESS_STYLES
+# Loudness of a styled beep at 100 percent beep volume.
+STYLED_BEEP_LEVEL = 0.3
+_STYLE_ROWS = {
+	"addonBeepDirectionA": ("addonBeepStyleLow", _("Low beep sound style:")),
+	"addonBeepDirectionC": ("addonBeepStyleMedium", _("Medium beep sound style:")),
+	"addonBeepDirectionB": ("addonBeepStyleHigh", _("High beep sound style:")),
+}
+
+
+def getBeepStyleKey(hz):
+	if hz is not None and hz < ADDON_BEEP_LOW_MAX_FREQ:
+		return "addonBeepStyleLow"
+	if hz is not None and hz >= ADDON_BEEP_HIGH_MIN_FREQ:
+		return "addonBeepStyleHigh"
+	return "addonBeepStyleMedium"
+
 
 # Simple presets for the progress-tone settings, meant for people who just
 # want something that sounds good without understanding what "fade
@@ -350,6 +399,23 @@ def getInstalledAddonChoices():
 # still returns promptly instead of walking the whole stack every beep.
 _MAX_CALLER_STACK_DEPTH = 25
 
+# Root module names that only forward a call later (timers, wx event queue,
+# worker threads). A beep that arrives through one of them has no visible
+# origin, so it is never assumed to be NVDA's own progress-bar beep.
+_DEFERRAL_ROOT_MODULES = frozenset({"core", "wx", "threading", "queueHandler"})
+_ADDON_MODULE_PREFIXES = ("globalPlugins.", "appModules.")
+_ADDON_PATH_MARKERS = ("\\addons\\", "\\scratchpad\\")
+
+# Add-on copy and compression ticks arrive as short beeps on a linear pitch
+# scale (400 Hz plus 12 Hz per percent), not on NVDA's exponential scale. A
+# single beep on that scale stays a plain add-on beep; only a small rise from
+# the previous one marks a progress series.
+_ADDON_PROGRESS_BASE_HZ = 400
+_ADDON_PROGRESS_HZ_PER_PERCENT = 12
+_ADDON_PROGRESS_LENGTH_MS = 40
+_ADDON_PROGRESS_MAX_STEP = 10
+_ADDON_PROGRESS_SERIES_GAP = 120.0
+
 # How often GlobalPlugin._heartbeatTick re-checks whether the current
 # progress operation has stalled. Kept coarse (a few seconds) since this
 # is just a timestamp comparison, not anything performance-sensitive.
@@ -368,6 +434,12 @@ class SoundAlignSettingsPanel(gui.settingsDialogs.SettingsPanel):
 	title = _("SoundAlign")
 
 	def makeSettings(self, settingsSizer):
+		startTime = time.monotonic()
+		watchdog.alive()
+		self._addonsLoaded = False
+		self._cachedAddonChoices = []
+		self._excludedAddonInternalNames = []
+		self._overrideAddonInternalNames = []
 		self.settings = loadSettings()
 		sHelper = gui.guiHelper.BoxSizerHelper(self, sizer=settingsSizer)
 
@@ -377,13 +449,24 @@ class SoundAlignSettingsPanel(gui.settingsDialogs.SettingsPanel):
 		# exactly +/-1) can be re-applied as a step of PERCENT_SPIN_STEP
 		# instead. A directly typed value (any other delta) is left as-is.
 		self._spinLastValues = {}
+		self.beepStyleControls = {}
 
 		for key, label in _DIRECTION_ROWS:
 			choices = [_("Left"), _("Center"), _("Right")]
 			control = sHelper.addLabeledControl(label, wx.Choice, choices=choices)
 			control.SetSelection(self.settings.get(key, DEFAULT_SETTINGS[key]))
 			self.controls[key] = control
+			styleKey, styleLabel = _STYLE_ROWS[key]
+			styleControl = sHelper.addLabeledControl(
+				styleLabel,
+				wx.Choice,
+				choices=[_("Original beep")] + [STYLE_NAMES[name] for name in PROGRESS_STYLES]
+			)
+			style = self.settings.get(styleKey, "beep")
+			styleControl.SetSelection(BEEP_STYLES.index(style) if style in BEEP_STYLES else 0)
+			self.beepStyleControls[styleKey] = styleControl
 
+		watchdog.alive()
 		progressChoices = [_("Left"), _("Center"), _("Right"), _("Left to Right"), _("Right to Left")]
 		self.progressControl = sHelper.addLabeledControl(
 			_("Progress indicator:"),
@@ -412,6 +495,7 @@ class SoundAlignSettingsPanel(gui.settingsDialogs.SettingsPanel):
 		savePresetBtn = sHelper.addItem(wx.Button(self, label=_("Save current settings as preset")))
 		savePresetBtn.Bind(wx.EVT_BUTTON, self.onSavePreset)
 
+		watchdog.alive()
 		waveform_choices = [name for name in WAVEFORM_NAMES.values()]
 		self.waveformControl = sHelper.addLabeledControl(
 			_("Progress tone:"),
@@ -423,6 +507,17 @@ class SoundAlignSettingsPanel(gui.settingsDialogs.SettingsPanel):
 			self.waveformControl.SetSelection(waveform_type)
 		else:
 			self.waveformControl.SetSelection(0)
+
+		self.styleControl = sHelper.addLabeledControl(
+			_("Sound style:"),
+			wx.Choice,
+			choices=[STYLE_NAMES[key] for key in PROGRESS_STYLES]
+		)
+		style = self.settings.get("soundStyle", "glide")
+		self.styleControl.SetSelection(PROGRESS_STYLES.index(style) if style in PROGRESS_STYLES else 0)
+
+		self.risingControl = sHelper.addItem(wx.CheckBox(self, label=_("Rising volume")))
+		self.risingControl.SetValue(self.settings.get("risingVolume", False))
 
 		fade_choices = [FADE_NAMES[alg] for alg in FADE_ALGORITHMS]
 		self.fadeAlgorithmControl = sHelper.addLabeledControl(
@@ -436,6 +531,7 @@ class SoundAlignSettingsPanel(gui.settingsDialogs.SettingsPanel):
 		else:
 			self.fadeAlgorithmControl.SetSelection(0)
 
+		watchdog.alive()
 		self.volumeControl = sHelper.addLabeledControl(
 			_("Progress volume (%):"),
 			wx.SpinCtrl,
@@ -480,6 +576,7 @@ class SoundAlignSettingsPanel(gui.settingsDialogs.SettingsPanel):
 		master_volume_sizer.Add(self.masterVolumeControl, 1, wx.EXPAND)
 		sHelper.addItem(master_volume_sizer)
 
+		watchdog.alive()
 		min_freq_choices = [f"{freq}Hz" for freq in range(110, 301, 10)]
 		self.minFrequencyControl = sHelper.addLabeledControl(
 			_("Minimum frequency:"),
@@ -500,6 +597,7 @@ class SoundAlignSettingsPanel(gui.settingsDialogs.SettingsPanel):
 		max_freq_index = min(max((max_freq - 1200) // 10, 0), len(max_freq_choices) - 1)
 		self.maxFrequencyControl.SetSelection(max_freq_index)
 
+		watchdog.alive()
 		speech_intervals = ["1%", "2%", "5%", "10%"]
 		self.speechIntervalControl = sHelper.addLabeledControl(
 			_("Speech announcement interval:"),
@@ -539,28 +637,16 @@ class SoundAlignSettingsPanel(gui.settingsDialogs.SettingsPanel):
 		self.minFrequencyControl.Bind(wx.EVT_CHOICE, self.onFrequencyChange)
 		self.maxFrequencyControl.Bind(wx.EVT_CHOICE, self.onFrequencyChange)
 
-		# Per-add-on exclude list: a checked add-on's tones.beep()/
-		# winsound.Beep() calls bypass SoundAlign entirely (see
-		# GlobalPlugin.safeBeep), so that add-on's own beeps play exactly
-		# as it intended, independent of SoundAlign being active.
-		# Computed once per dialog build and cached on self -- querying
-		# addonHandler.getAvailableAddons() a second time for the override
-		# list below was a confirmed watchdog-freeze contributor (NVDA's
-		# own log showed a ~0.7s main-thread freeze while this panel was
-		# being built).
-		addonChoices = getInstalledAddonChoices()
-		self._cachedAddonChoices = addonChoices
-		self._excludedAddonInternalNames = [internalName for internalName, _label in addonChoices]
-		excludedAddonLabels = [label for _internalName, label in addonChoices]
+		watchdog.alive()
+		# Per-add-on exclude list: a checked add-on's beeps bypass SoundAlign
+		# entirely. The add-on list is filled after the panel is built (see
+		# _fillAddonControls) to keep this main-thread build short.
 		self.excludedAddonsControl = sHelper.addLabeledControl(
 			_("Exclude these add-ons from SoundAlign (their beeps will not be hooked):"),
 			wx.CheckListBox,
-			choices=excludedAddonLabels
+			choices=[]
 		)
-		currentlyExcluded = set(self.settings.get("excludedAddons", []))
-		for index, internalName in enumerate(self._excludedAddonInternalNames):
-			if internalName in currentlyExcluded:
-				self.excludedAddonsControl.Check(index, True)
+		self.excludedAddonsControl.SetMinSize((300, 120))
 		# wx.CheckListBox toggling a box with Space doesn't reliably get
 		# announced by NVDA on its own (the reported "no check/not check
 		# sound" confusion) -- speak the new state explicitly on every
@@ -572,16 +658,12 @@ class SoundAlignSettingsPanel(gui.settingsDialogs.SettingsPanel):
 		# SoundAlign, but its beeps always pan to the chosen direction
 		# instead of being decided by frequency band (see
 		# GlobalPlugin.getDirection).
-		self._overrideAddonInternalNames = list(self._excludedAddonInternalNames)
-		overrideAddonLabels = list(excludedAddonLabels)
 		self._addonDirectionOverrides = dict(self.settings.get("addonDirectionOverrides", {}))
 		self.overrideAddonControl = sHelper.addLabeledControl(
 			_("Add-on for direction override:"),
 			wx.Choice,
-			choices=overrideAddonLabels
+			choices=[]
 		)
-		if overrideAddonLabels:
-			self.overrideAddonControl.SetSelection(0)
 		self.overrideDirectionControl = sHelper.addLabeledControl(
 			_("Override direction:"),
 			wx.Choice,
@@ -594,14 +676,14 @@ class SoundAlignSettingsPanel(gui.settingsDialogs.SettingsPanel):
 		self.overridesListControl = sHelper.addLabeledControl(
 			_("Current direction overrides:"),
 			wx.ListBox,
-			choices=self._formatDirectionOverrideEntries()
+			choices=[]
 		)
 		removeOverrideBtn = sHelper.addItem(wx.Button(self, label=_("Remove selected override")))
 		removeOverrideBtn.Bind(wx.EVT_BUTTON, self.onRemoveDirectionOverride)
 
 		# Auto-duck: lower the progress tone while NVDA speech is actually
 		# producing audio, so a progress sweep doesn't fight with SayAll or
-		# dictation (see GlobalPlugin._onSynthPreSpeak/_onSynthDoneSpeaking).
+		# dictation (see GlobalPlugin._onSynthPreSpeak/_onSpeechEnded).
 		self.autoDuckControl = sHelper.addItem(
 			wx.CheckBox(self, label=_("Duck progress tone volume while NVDA is speaking"))
 		)
@@ -628,8 +710,31 @@ class SoundAlignSettingsPanel(gui.settingsDialogs.SettingsPanel):
 			initial=self.settings.get("heartbeatIntervalSeconds", 8)
 		)
 
-		testBtn = sHelper.addItem(wx.Button(self, label=_("Test All Settings")))
+		testBtn = sHelper.addItem(wx.Button(self, label=_("&Test All Settings")))
 		testBtn.Bind(wx.EVT_BUTTON, self.onTest)
+		watchdog.alive()
+		wx.CallAfter(self._fillAddonControls)
+		log.debug(f"SoundAlign: settings panel built in {time.monotonic() - startTime:.3f} s")
+
+	def _fillAddonControls(self):
+		# The dialog may already be closed when this runs.
+		if not self or self._addonsLoaded:
+			return
+		addonChoices = getInstalledAddonChoices()
+		self._cachedAddonChoices = addonChoices
+		self._excludedAddonInternalNames = [internalName for internalName, _label in addonChoices]
+		self._overrideAddonInternalNames = list(self._excludedAddonInternalNames)
+		labels = [label for _internalName, label in addonChoices]
+		self.excludedAddonsControl.Set(labels)
+		currentlyExcluded = set(self.settings.get("excludedAddons", []))
+		for index, internalName in enumerate(self._excludedAddonInternalNames):
+			if internalName in currentlyExcluded:
+				self.excludedAddonsControl.Check(index, True)
+		self.overrideAddonControl.Set(labels)
+		if labels:
+			self.overrideAddonControl.SetSelection(0)
+		self.overridesListControl.Set(self._formatDirectionOverrideEntries())
+		self._addonsLoaded = True
 
 	def _onPresetChanged(self, evt):
 		selection = self.presetControl.GetSelection()
@@ -662,6 +767,10 @@ class SoundAlignSettingsPanel(gui.settingsDialogs.SettingsPanel):
 			self.maxFrequencyControl.SetSelection(maxIndex)
 
 			self.progressReverbControl.SetValue(preset["progressReverb"])
+			if preset.get("soundStyle") in PROGRESS_STYLES:
+				self.styleControl.SetSelection(PROGRESS_STYLES.index(preset["soundStyle"]))
+			if "risingVolume" in preset:
+				self.risingControl.SetValue(preset["risingVolume"])
 
 		evt.Skip()
 
@@ -701,6 +810,8 @@ class SoundAlignSettingsPanel(gui.settingsDialogs.SettingsPanel):
 			"minFrequency": collected["minFrequency"],
 			"maxFrequency": collected["maxFrequency"],
 			"progressReverb": collected["progressReverb"],
+			"soundStyle": collected["soundStyle"],
+			"risingVolume": collected["risingVolume"],
 		}
 		self.settings["customPresets"] = customPresets
 		if not saveSettings({**loadSettings(), "customPresets": customPresets}):
@@ -854,6 +965,8 @@ class SoundAlignSettingsPanel(gui.settingsDialogs.SettingsPanel):
 	def _collectSettingsFromControls(self):
 		settings = {key: control.GetSelection() for key, control in self.controls.items()}
 		settings["waveformType"] = self.waveformControl.GetSelection()
+		for styleKey, styleControl in self.beepStyleControls.items():
+			settings[styleKey] = BEEP_STYLES[max(0, styleControl.GetSelection())]
 		fade_index = self.fadeAlgorithmControl.GetSelection()
 		if 0 <= fade_index < len(FADE_ALGORITHMS):
 			settings["fadeAlgorithm"] = FADE_ALGORITHMS[fade_index]
@@ -875,11 +988,16 @@ class SoundAlignSettingsPanel(gui.settingsDialogs.SettingsPanel):
 		settings["timeBasedInterval"] = self.timeBasedControl.GetValue()
 		settings["mixedMode"] = self.mixedModeControl.GetValue()
 		settings["progressReverb"] = self.progressReverbControl.GetValue()
+		settings["soundStyle"] = PROGRESS_STYLES[max(0, self.styleControl.GetSelection())]
+		settings["risingVolume"] = self.risingControl.GetValue()
 		settings["excludedAddons"] = [
 			self._excludedAddonInternalNames[index]
 			for index in range(self.excludedAddonsControl.GetCount())
 			if self.excludedAddonsControl.IsChecked(index)
 		]
+		if not self._addonsLoaded:
+			# Never drop saved exclusions before the list has been filled.
+			settings["excludedAddons"] = list(self.settings.get("excludedAddons", []))
 		settings["addonDirectionOverrides"] = dict(self._addonDirectionOverrides)
 		settings["autoDuckEnabled"] = self.autoDuckControl.GetValue()
 		settings["autoDuckPercent"] = self.autoDuckPercentControl.GetValue()
@@ -944,6 +1062,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		# bespoke timer, per house multi-tap discipline.
 		self._pendingTapCount = 0
 		self._tapTimer = None
+		self._addonTickPercent = None
+		self._addonTickTime = 0.0
 		self._settings_dialog_open = False
 
 		self._test_running = False
@@ -953,11 +1073,10 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self._test_progress_idx = 0
 		self._terminating = False
 
-		# Auto-duck state (see _onSynthPreSpeak/_onSynthDoneSpeaking).
-		self._baseMasterVolume = self.settings.get("masterVolume", 100) / 100.0
-		self._isDucking = False
+		# Auto-duck state (see _onSynthPreSpeak/_onSpeechEnded).
+		speechCanceled.register(self._onSpeechEnded)
 		synthDriverHandler.pre_synthSpeak.register(self._onSynthPreSpeak)
-		synthDriverHandler.synthDoneSpeaking.register(self._onSynthDoneSpeaking)
+		synthDriverHandler.synthDoneSpeaking.register(self._onSpeechEnded)
 
 		# Heartbeat state (see _heartbeatTick).
 		self._last_progress_time = 0
@@ -1035,27 +1154,20 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			return self.originalBeep(hz, length, left, right, *args, **kwargs)
 
 		soundType = self.getSoundType(hz, length)
+		addonPercent = None
+		if soundType == ADDON_BEEP:
+			addonPercent = self._getAddonProgressPercent(hz, length)
+			if addonPercent is not None:
+				soundType = PROGRESS_INDICATOR
 		direction = self.getDirection(soundType, hz, callerAddonName)
 
 		if soundType == PROGRESS_INDICATOR:
-			# Decode NVDA's own progress-beep percent straight from the hz
-			# it passed us, using NVDA's fixed internal pitch range (see
-			# NVDA_PROGRESS_MIN_PITCH/MAX_PITCH above) -- not this add-on's
-			# own configurable render range, and not a fragile
-			# object-value text lookup keyed by Python object id() (which
-			# could return a stale percent from an unrelated, earlier
-			# progress dialog once its object's id got reused). This is
-			# simple, deterministic, and always available since hz is
-			# always passed to safeBeep.
-			pitchSpan = NVDA_PROGRESS_MAX_PITCH - NVDA_PROGRESS_MIN_PITCH
-			if pitchSpan > 0:
-				percent = (hz - NVDA_PROGRESS_MIN_PITCH) / pitchSpan * 100
+			if addonPercent is None:
+				percent = percentFromProgressPitch(hz, getNvdaProgressMinPitch())
+				self.handleProgressAnnouncements(percent, api.getFocusObject())
 			else:
-				percent = 50
-			percent = max(0, min(100, percent))
-
-			obj = api.getFocusObject()
-			self.handleProgressAnnouncements(percent, obj)
+				# The add-on that owns the task speaks its own percentages.
+				percent = addonPercent
 
 			if self.settings.get("waveformType") == 4:
 				if direction == LEFT:
@@ -1071,11 +1183,10 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				else:
 					pan_pos = 0.5
 
-				leftVol_dynamic = (1.0 - pan_pos) * 100
-				rightVol_dynamic = pan_pos * 100
+				leftGain, rightGain = pan_gains(pan_pos)
 				# Read master volume from sound_processor.master_volume --
 				# not self.settings["masterVolume"] directly -- because
-				# that attribute is what _onSynthPreSpeak/_onSynthDoneSpeaking
+				# that attribute is what _onSynthPreSpeak/_onSpeechEnded
 				# actually duck. Reading the static setting here instead was
 				# a confirmed bug: this "Original Tone Beep" waveform path
 				# bypassed ducking entirely regardless of autoDuckEnabled.
@@ -1084,27 +1195,21 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				else:
 					masterVolumeFraction = self.settings.get("masterVolume", 100) / 100.0
 				master = fraction_to_gain(masterVolumeFraction)
-				self.originalBeep(hz, length, left=int(leftVol_dynamic * master), right=int(rightVol_dynamic * master))
+				if self.sound_processor:
+					master *= self.sound_processor.current_duck_gain()
+				self.originalBeep(hz, length, left=int(leftGain * 100 * master), right=int(rightGain * 100 * master))
 			else:
 				beepInterval = self.settings.get("beepPercentageInterval", 5)
-				intPercent = int(percent)
-				# Rapid successive operations (e.g. converting a batch of
-				# many small files, each firing its own quick 0-100%
-				# sequence) previously rendered one tick per distinct
-				# percent value regardless of how densely-packed those
-				# values were, which is what produced the reported
-				# "hundreds of overlapping beeps" during batch jobs.
-				# Gating on the same interval already used for the speech
-				# announcements -- while always letting 0% and 100%
-				# through so the start/end of an operation is never
-				# silently skipped -- cuts tick generation down to the
-				# same cadence the user already configured for speech.
+				lastValue = getattr(sound_context, 'last_progress_value', None)
+				# Distance based, so a large file that jumps past an exact multiple
+				# of the interval is still heard.
 				shouldRenderTick = (
-					intPercent <= 0
-					or intPercent >= 100
-					or (beepInterval > 0 and intPercent % beepInterval == 0)
+					lastValue is None
+					or percent >= 100
+					or percent < lastValue
+					or percent - lastValue >= beepInterval
 				)
-				if shouldRenderTick and percent != getattr(sound_context, 'last_progress_value', -1):
+				if shouldRenderTick and percent != lastValue:
 					try:
 						if self.sound_processor:
 							self.sound_processor.play_progress_sound(percent, direction)
@@ -1113,9 +1218,39 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 						log.error(f"SoundAlign: Progress sound error: {e}")
 						self.originalBeep(hz, length, left=left, right=right)
 		else:
-			leftVol, rightVol = self.getBalance(direction)
-			beepGain = fraction_to_gain(self.settings.get("beepVolume", 100) / 100.0)
-			self.originalBeep(hz, length, left=int(leftVol * 100 * beepGain), right=int(rightVol * 100 * beepGain))
+			self._playAddonBeep(hz, length, direction)
+
+	def _getAddonProgressPercent(self, hz, length):
+		if length != _ADDON_PROGRESS_LENGTH_MS:
+			return None
+		steps = (hz - _ADDON_PROGRESS_BASE_HZ) / _ADDON_PROGRESS_HZ_PER_PERCENT
+		percent = round(steps)
+		if not 0 <= percent <= 100 or abs(steps - percent) > 0.001:
+			return None
+		now = time.monotonic()
+		with self._thread_lock:
+			lastPercent = self._addonTickPercent
+			isSeries = (
+				lastPercent is not None
+				and 0 < percent - lastPercent <= _ADDON_PROGRESS_MAX_STEP
+				and now - self._addonTickTime <= _ADDON_PROGRESS_SERIES_GAP
+			)
+			self._addonTickPercent = percent
+			self._addonTickTime = now
+		return percent if isSeries else None
+
+	def _playAddonBeep(self, hz, length, direction):
+		beepGain = fraction_to_gain(self.settings.get("beepVolume", 100) / 100.0)
+		style = self.settings.get(getBeepStyleKey(hz), "beep")
+		if style != "beep" and self.sound_processor:
+			pan = 0.0 if direction == LEFT else 1.0 if direction == RIGHT else 0.5
+			try:
+				if self.sound_processor.play_addon_beep(style, hz, length, pan, beepGain * STYLED_BEEP_LEVEL):
+					return
+			except Exception as e:
+				log.error(f"SoundAlign: Styled beep error: {e}")
+		leftVol, rightVol = self.getBalance(direction)
+		self.originalBeep(hz, length, left=int(leftVol * 100 * beepGain), right=int(rightVol * 100 * beepGain))
 
 	def safeBeepWinsound(self, frequency, duration):
 		if winsound is None or not self.settings.get("isActive", True):
@@ -1172,8 +1307,35 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 					ui.message(_("{percent}% complete").format(percent=int_percent))
 					self.last_spoken_percent = int_percent
 
+	def _isCoreProgressCaller(self):
+		frame = sys._getframe(1)
+		depth = 0
+		try:
+			while frame is not None and depth < _MAX_CALLER_STACK_DEPTH:
+				moduleName = frame.f_globals.get("__name__", "")
+				if moduleName and not moduleName.startswith(self._ownModulePrefix):
+					if moduleName.startswith(_ADDON_MODULE_PREFIXES):
+						return False
+					if moduleName.split(".")[0] in _DEFERRAL_ROOT_MODULES:
+						return False
+					fileName = frame.f_code.co_filename.lower()
+					return not any(marker in fileName for marker in _ADDON_PATH_MARKERS)
+				frame = frame.f_back
+				depth += 1
+		finally:
+			del frame
+		return False
+
 	def getSoundType(self, hz, length):
-		if (110 <= hz <= 2000 and 15 <= length <= 60) or (hz == 2000 and length == 150):
+		# Pitch and length alone cannot tell NVDA's progress beep from an
+		# add-on beep: most short add-on beeps (30-60 ms, 110-2000 Hz) fall in
+		# the same window, and the progress path only renders ticks on the
+		# configured percent interval, so those beeps were silently dropped.
+		# The window is therefore only a pre-filter; the immediate caller must
+		# also be NVDA core code.
+		minPitch = getNvdaProgressMinPitch()
+		isProgressWindow = (minPitch - 1 <= hz <= minPitch * 16 + 1 and 15 <= length <= 60) or (hz == 2000 and length == 150)
+		if isProgressWindow and self._isCoreProgressCaller():
 			return PROGRESS_INDICATOR
 
 		return ADDON_BEEP
@@ -1226,15 +1388,15 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self.sound_processor.min_frequency = settingsDict.get("minFrequency", 110)
 		self.sound_processor.max_frequency = settingsDict.get("maxFrequency", 1760)
 		self.sound_processor.reverb_enabled = settingsDict.get("progressReverb", False)
+		self.sound_processor.style = settingsDict.get("soundStyle", "glide")
+		self.sound_processor.rising_volume = settingsDict.get("risingVolume", False)
 
 	def applySettings(self):
 		try:
 			self.settings = loadSettings()
 			self._applySoundProcessorSettings(self.settings)
-			self._baseMasterVolume = self.settings.get("masterVolume", 100) / 100.0
-			if self._isDucking and self.sound_processor:
-				duckPercent = self.settings.get("autoDuckPercent", 50)
-				self.sound_processor.master_volume = self._baseMasterVolume * (1 - duckPercent / 100.0)
+			if self.sound_processor and not self.settings.get("autoDuckEnabled", True):
+				self.sound_processor.unduck()
 		except Exception as e:
 			log.error(f"SoundAlign: Apply settings error: {e}")
 
@@ -1243,21 +1405,13 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			return
 		try:
 			duckPercent = self.settings.get("autoDuckPercent", 50)
-			self.sound_processor.master_volume = self._baseMasterVolume * (1 - duckPercent / 100.0)
-			self._isDucking = True
+			self.sound_processor.duck(fraction_to_gain(1 - duckPercent / 100.0))
 		except Exception as e:
 			log.error(f"SoundAlign: Auto-duck start error: {e}")
 
-	def _onSynthDoneSpeaking(self, synth=None):
-		if not self._isDucking or not self.sound_processor:
-			self._isDucking = False
-			return
-		try:
-			self.sound_processor.master_volume = self._baseMasterVolume
-		except Exception as e:
-			log.error(f"SoundAlign: Auto-duck restore error: {e}")
-		finally:
-			self._isDucking = False
+	def _onSpeechEnded(self, synth=None):
+		if self.sound_processor:
+			self.sound_processor.unduck()
 
 	def _heartbeatTick(self):
 		if self._terminating or not self._heartbeatAlive:
@@ -1358,9 +1512,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			return
 
 		_, freq, duration, direction = self._test_sequence[self._test_index]
-		leftVol, rightVol = self.getBalance(direction)
-		beepGain = fraction_to_gain(self.settings.get("beepVolume", 100) / 100.0)
-		self.originalBeep(freq, duration, left=int(leftVol*100*beepGain), right=int(rightVol*100*beepGain))
+		self._playAddonBeep(freq, duration, direction)
 		self._test_index += 1
 		callLater(600, self._run_next_test_beep)
 
@@ -1377,7 +1529,10 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				self._finishTestSequence()
 				return
 
-			self._test_progress_values = list(range(0, 101, 2))
+			self._test_progress_values = (
+				[(percent, "short") for percent in range(0, 101, 10)]
+				+ [(percent, "long") for percent in range(0, 101, 20)]
+			)
 			self._test_progress_idx = 0
 			self._test_progress_direction = direction
 			self._run_next_progress_sound()
@@ -1418,10 +1573,13 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		if self._test_progress_idx >= len(self._test_progress_values):
 			self._finishTestSequence()
 			return
-		percent = self._test_progress_values[self._test_progress_idx]
-		self.sound_processor.play_progress_sound(percent, direction=self._test_progress_direction)
+		percent, profile = self._test_progress_values[self._test_progress_idx]
+		self.sound_processor.play_progress_sound(percent, self._test_progress_direction, profile)
 		self._test_progress_idx += 1
-		callLater(20, self._run_next_progress_sound)
+		delayMs = 170 if profile == "short" else 700
+		if percent >= 100 and profile == "short":
+			delayMs = 900
+		callLater(delayMs, self._run_next_progress_sound)
 
 	def testBeep(self, freq, duration, direction, soundType):
 		leftVol, rightVol = self.getBalance(direction)
@@ -1513,7 +1671,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 		try:
 			synthDriverHandler.pre_synthSpeak.unregister(self._onSynthPreSpeak)
-			synthDriverHandler.synthDoneSpeaking.unregister(self._onSynthDoneSpeaking)
+			synthDriverHandler.synthDoneSpeaking.unregister(self._onSpeechEnded)
+			speechCanceled.unregister(self._onSpeechEnded)
 		except Exception as e:
 			log.debug(f"SoundAlign: Unregister synth extension points error: {e}")
 
